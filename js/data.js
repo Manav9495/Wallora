@@ -610,3 +610,22 @@ window.WALLORA_WALLPAPERS = [
     "src": "assets/wallpapers/silhouette/owl-moon.jpg"
   }
 ];
+
+/* Credits: author / license overrides per wallpaper id. */
+window.WALLORA_CREDITS = {
+  "artwork/bachpan-by-manshika": { "author": "Manshika", "license": "Personal use" },
+  "artwork/colorful-girl-by-manshika": { "author": "Manshika", "license": "Personal use" },
+  "artwork/colorful-woman-by-manshika": { "author": "Manshika", "license": "Personal use" },
+  "artwork/happy-woman-by-manshika": { "author": "Manshika", "license": "Personal use" },
+  "artwork/painting-of-a-woman-by-manshika": { "author": "Manshika", "license": "Personal use" },
+  "artwork/shree-ganesha-by-manshika": { "author": "Manshika", "license": "Personal use" },
+  "artwork/shree-radhe-krishn-by-manshika": { "author": "Manshika", "license": "Personal use" },
+  "artwork/saraswati-maa-by-ravi-varma": { "author": "Raja Ravi Varma", "license": "Public domain" }
+};
+window.WALLORA_WALLPAPERS.forEach(function (w) {
+  var credit = window.WALLORA_CREDITS[w.id];
+  if (credit) {
+    if (credit.author) w.author = credit.author;
+    if (credit.license) w.license = credit.license;
+  }
+});

@@ -1,7 +1,11 @@
 {
+  "id": "./",
   "name": "Wallora — Your wall, your story",
   "short_name": "Wallora",
-  "description": "Hand-picked wallpapers for every screen — 91 wallpapers across 12 categories.",
+  "description": "Hand-picked wallpapers for every screen — browse by category, preview in full screen and save your favourites.",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["photo", "lifestyle", "entertainment"],
   "start_url": "index.html",
   "scope": ".",
   "display": "standalone",
@@ -19,6 +23,20 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Explore wallpapers",
+      "short_name": "Explore",
+      "url": "index.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "About Wallora",
+      "short_name": "About",
+      "url": "about.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

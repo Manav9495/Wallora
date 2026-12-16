@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Your Wallora dashboard — upload wallpapers saved in this browser.">
   <meta name="theme-color" content="#e60023">
+  <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
@@ -14,13 +15,14 @@
   <title>Dashboard — Wallora</title>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-name">Wallora</span></a>
       <nav class="site-nav" data-nav aria-label="Primary"></nav>
-      <form class="header-search" id="header-search" role="search">
+      <form class="header-search" id="header-search" role="search" action="gallery.html">
         <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
-        <input type="search" placeholder="Search wallpapers" aria-label="Search wallpapers">
+        <input type="search" name="search" placeholder="Search wallpapers" aria-label="Search wallpapers" autocomplete="off">
       </form>
       <div class="header-actions">
         <button class="icon-btn" data-theme-toggle aria-label="Toggle colour theme" title="Toggle theme">☾</button>
@@ -29,15 +31,16 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <div class="dashboard-layout">
       <aside class="side-card" aria-label="Dashboard">
         <h1 id="dash-welcome">Welcome</h1>
         <p class="user-email" id="dash-user"></p>
         <ul class="side-links">
           <li><a href="#upload">Upload wallpaper</a></li>
-          <li><a href="#mine">My uploads</a></li>
-          <li><a href="index.html">Browse trending</a></li>
+          <li><a href="#mine">My uploads <span class="side-count" id="uploads-count">0</span></a></li>
+          <li><a href="#liked">Liked wallpapers <span class="side-count" id="likes-count">0</span></a></li>
+          <li><a href="index.html">Browse wallpapers</a></li>
           <li><a href="about.html">About Wallora</a></li>
         </ul>
         <button class="btn-ghost" id="logout-btn" type="button">Log out</button>
@@ -46,7 +49,7 @@
       <div>
         <section class="panel" id="upload" aria-labelledby="upload-heading">
           <h2 id="upload-heading">Upload a wallpaper</h2>
-          <p class="lede" style="font-size:0.98rem">Uploads are saved in this browser (demo storage) and appear instantly in the matching category gallery.</p>
+          <p class="lede" style="font-size:0.98rem">Uploads are saved in this browser (IndexedDB) and appear instantly in the matching category gallery. Large photos are resized automatically.</p>
           <form id="upload-form">
             <p class="form-error" id="upload-error" role="alert"></p>
             <div>
@@ -59,12 +62,22 @@
             </div>
             <div>
               <label for="upload-file">Image file</label>
-              <input id="upload-file" type="file" accept="image/*" required>
-              <img id="upload-preview" alt="Upload preview" hidden>
+              <div class="upload-dropzone" id="upload-dropzone">
+                <strong>Drop an image here</strong>
+                or choose a file below — JPG, PNG, WebP or AVIF
+                <input id="upload-file" type="file" accept="image/*" required>
+                <p class="form-hint" id="upload-file-name">No file chosen</p>
+                <img id="upload-preview" alt="Upload preview" hidden>
+              </div>
             </div>
-            <div><button class="btn" type="submit">Upload wallpaper</button></div>
+            <div class="upload-actions"><button class="btn" type="submit">Upload wallpaper</button></div>
           </form>
           <p class="form-success" id="upload-success" aria-live="polite"></p>
+          <div class="storage-meter" aria-label="Browser storage">
+            <div class="storage-meter-head"><span>Browser storage</span><span id="storage-label">0 KB of uploads</span></div>
+            <div class="storage-bar" role="progressbar" aria-label="Storage used"><span id="storage-bar"></span></div>
+            <p class="form-hint" id="storage-detail"></p>
+          </div>
         </section>
 
         <section id="mine" aria-labelledby="mine-heading">
@@ -72,12 +85,41 @@
           <div class="masonry" id="uploads-grid"></div>
           <p class="empty" id="uploads-empty">Nothing uploaded yet — add your first wallpaper above.</p>
         </section>
+
+        <section id="liked" aria-labelledby="liked-heading">
+          <div class="section-head"><h2 id="liked-heading">Liked wallpapers</h2></div>
+          <div class="liked-grid" id="liked-grid"></div>
+          <p class="liked-empty" id="liked-empty">Nothing liked yet — tap the heart in any wallpaper preview.</p>
+        </section>
       </div>
     </div>
   </main>
 
+  <dialog class="auth-gate" id="edit-dialog" aria-labelledby="edit-heading">
+    <div class="auth-gate-inner">
+      <h2 id="edit-heading">Edit upload</h2>
+      <form id="edit-form" style="width:100%;text-align:left">
+        <input type="hidden" id="edit-id">
+        <div class="field">
+          <label for="edit-title">Title</label>
+          <input id="edit-title" type="text" required>
+        </div>
+        <div class="field">
+          <label for="edit-category">Category</label>
+          <select id="edit-category"></select>
+        </div>
+        <div class="upload-actions" style="justify-content:flex-end">
+          <button class="btn-ghost" type="button" id="edit-cancel">Cancel</button>
+          <button class="btn" type="submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
   <footer class="site-footer" data-footer></footer>
   <script src="js/data.js"></script>
+  <script src="js/image-meta.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/main.js"></script>
   <script src="js/dashboard.js"></script>
 </body>

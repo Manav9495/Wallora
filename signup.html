@@ -14,13 +14,14 @@
   <title>Sign up — Wallora</title>
 </head>
 <body class="auth-page-bg">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-name">Wallora</span></a>
       <nav class="site-nav" data-nav aria-label="Primary"></nav>
-      <form class="header-search" id="header-search" role="search">
+      <form class="header-search" id="header-search" role="search" action="gallery.html">
         <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
-        <input type="search" placeholder="Search wallpapers" aria-label="Search wallpapers">
+        <input type="search" name="search" placeholder="Search wallpapers" aria-label="Search wallpapers" autocomplete="off">
       </form>
       <div class="header-actions">
         <button class="icon-btn" data-theme-toggle aria-label="Toggle colour theme" title="Toggle theme">☾</button>
@@ -29,18 +30,18 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <div class="auth-shell">
       <aside class="auth-visual" aria-hidden="true">
-        <img src="assets/wallpapers/space/nebula-drift.jpg" alt="">
-        <img src="assets/wallpapers/amoled/snow-moon.jpg" alt="">
-        <img src="assets/wallpapers/cyberpunk/neon-grid.jpg" alt="">
-        <img src="assets/wallpapers/silhouette/fox-sunset.jpg" alt="">
+        <img src="assets/thumbs/space/nebula-drift-480.jpg" srcset="assets/thumbs/space/nebula-drift-480.jpg 480w, assets/thumbs/space/nebula-drift-960.jpg 960w" sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
+        <img src="assets/thumbs/amoled/snow-moon-480.jpg" srcset="assets/thumbs/amoled/snow-moon-480.jpg 480w, assets/thumbs/amoled/snow-moon-960.jpg 960w" sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
+        <img src="assets/thumbs/cyberpunk/neon-grid-480.jpg" srcset="assets/thumbs/cyberpunk/neon-grid-480.jpg 480w, assets/thumbs/cyberpunk/neon-grid-960.jpg 960w" sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
+        <img src="assets/thumbs/silhouette/fox-sunset-480.jpg" srcset="assets/thumbs/silhouette/fox-sunset-480.jpg 480w, assets/thumbs/silhouette/fox-sunset-960.jpg 960w" sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
         <div class="auth-visual-text">
           <span class="brand-mark">W</span>
           <h2>Your wall,<br>your story.</h2>
           <p>91 hand-picked wallpapers for every screen — preview free, save with a free account.</p>
-          <div class="auth-visual-stats"><span>91 wallpapers</span><span>12 categories</span><span>New weekly drops</span></div>
+          <div class="auth-visual-stats"><span><span data-count="wallpapers">91</span> wallpapers</span><span><span data-count="categories">12</span> categories</span><span>New weekly drops</span></div>
         </div>
       </aside>
       <section class="auth-card auth-card--signup" aria-labelledby="signup-heading">
@@ -73,6 +74,10 @@
                 <button type="button" data-show-for="signup-password">Show</button>
               </div>
               <p class="error-text">At least 8 characters with upper, lower, number and symbol.</p>
+              <div class="password-strength" id="password-strength">
+                <div class="password-strength-track"><span></span></div>
+                <p>Use 8+ characters with upper, lower, number and symbol.</p>
+              </div>
             </div>
             <div class="field">
               <label for="signup-confirm">Confirm password</label>
@@ -85,7 +90,7 @@
           </div>
           <div class="form-links">
             <span>Already have an account?</span>
-            <a href="login.html">Log in</a>
+            <a href="login.html" data-redirect-link>Log in</a>
           </div>
           <button class="btn" type="submit">Sign up</button>
         </form>
@@ -96,6 +101,8 @@
 
   <footer class="site-footer" data-footer></footer>
   <script src="js/data.js"></script>
+  <script src="js/image-meta.js"></script>
+  <script src="js/store.js"></script>
   <script src="js/main.js"></script>
   <script src="js/auth.js"></script>
 </body>

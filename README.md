@@ -5,13 +5,15 @@
 ## Features
 
 - **12 categories, 91 wallpapers** — Abstract, AMOLED, Artwork, Cars, Cyberpunk, Games, Gradient, Minimal, Nature, Shows, Silhouette, Space
-- **Intro → All Wallpapers home** — the opening screen is an infinite-scrolling wallpaper marquee; scrolling, clicking or tapping sweeps it away to reveal the All Wallpapers feed (category chips, search, framed hero collage, masonry grid)
-- **Full-screen preview lightbox** — prev/next navigation (arrow keys work too), likes, related wallpapers and one-click download at full resolution
-- **Live search** — from the header or the explore toolbar, across titles and categories, or scoped inside a category
-- **Editorial About page** — the Wallora story, owner profile and contact form
+- **Intro → All Wallpapers home** — the opening screen is an infinite-scrolling wallpaper marquee; scrolling, clicking or tapping sweeps it away to reveal the All Wallpapers feed (category chips, search, orientation filter, sorting, masonry grid)
+- **Full-screen preview lightbox** — prev/next navigation (arrow keys and swipe), likes, related wallpapers, resolution/format/license specs and one-click download at full resolution
+- **Static wallpaper pages** — every wallpaper has its own SEO page at `wallpapers/<category>/<slug>.html` with title, preview, specs, download, share, like and related wallpapers
+- **Live search + filters** — from the header or the explore toolbar, across titles and categories, with phone/desktop orientation filters and A–Z / random sorting
+- **Editorial About page** and a **Credits & licensing page**
 - **Dark mode** — follows your system setting, with a manual toggle that remembers your choice
-- **Accounts gate downloads & dashboard** — browsing and previewing are free; downloading needs a free account (guests get an account popup on download, on dashboard access, and every 12 minutes while browsing). Sign up / log in, upload from the dashboard, and you're returned to where you were. Everything is stored only in your browser (`localStorage`); there is no server.
-- **Installable PWA** — works offline after the first visit (service worker + manifest, all relative paths)
+- **Accounts gate downloads & dashboard** — browsing and previewing are free; downloading needs a free account (guests get an account popup on download, on dashboard access, and every 12 minutes while browsing). Sign up / log in, and you're returned to exactly where you were. Everything is stored only in your browser (`localStorage` + IndexedDB); there is no server.
+- **Dashboard uploads** — drag-and-drop, automatic downscaling of large photos, edit/delete, storage meter and a liked-wallpaper shelf
+- **Installable, offline PWA** — service worker with a bounded image cache, install prompt and update toast
 
 ## Run it
 
@@ -28,26 +30,38 @@ Opening `index.html` directly via `file://` works for browsing too (the service 
 
 ```
 .
-├── index.html          # Home: intro screen → All Wallpapers feed
-├── gallery.html        # Template for categories and search (?category=amoled, ?search=moon)
-├── about.html          # Story, owner profile, contact form (demo)
-├── login.html          # Demo login
-├── signup.html         # Demo sign-up with validation
-├── dashboard.html      # Local uploads (browser storage)
+├── index.html            # Home: intro screen → All Wallpapers feed
+├── gallery.html          # Template for categories and search (?category=amoled, ?search=moon)
+├── about.html            # Story, owner profile, contact form (demo)
+├── credits.html          # Credits, licensing and takedown contact
+├── login.html            # Demo login + password reset dialog
+├── signup.html           # Demo sign-up with validation + strength meter
+├── dashboard.html        # Uploads, storage meter and liked wallpapers
 ├── 404.html
-├── manifest.json       # PWA manifest
-├── service-worker.js   # PWA offline cache
+├── manifest.json         # PWA manifest (shortcuts included)
+├── service-worker.js     # Offline cache (core + bounded image/font caches)
+├── robots.txt / sitemap.xml
 ├── css/
-│   └── main.css        # All styles (light/dark themes, responsive)
+│   └── main.css          # All styles (light/dark themes, responsive)
 ├── js/
-│   ├── data.js         # Catalogue: categories + wallpapers
-│   ├── main.js         # Nav, theme, gallery rendering, lightbox, auth gate, PWA
-│   ├── auth.js         # Demo sign-up / login validation
-│   └── dashboard.js    # Local upload handling
+│   ├── data.js           # Catalogue: categories + wallpapers + credits
+│   ├── image-meta.js     # Generated: intrinsic size + orientation per wallpaper
+│   ├── store.js          # Session, accounts, likes and IndexedDB uploads
+│   ├── main.js           # Nav, theme, gallery, lightbox, auth gate, PWA
+│   ├── auth.js           # Demo sign-up / login / reset validation
+│   └── dashboard.js      # Uploads, edit/delete, storage meter, likes
+├── wallpapers/           # Generated SEO page per wallpaper
+├── scripts/
+│   ├── build-thumbnails.mjs  # 480/960 px JPG + AVIF thumbnails
+│   ├── build-image-meta.mjs  # Regenerates js/image-meta.js
+│   ├── build-pages.mjs       # Regenerates wallpaper pages + sitemap.xml
+│   └── validate-catalogue.mjs
 └── assets/
-    ├── icons/          # favicon.svg, favicon.ico, icon-192.png, icon-512.png
+    ├── icons/            # favicon.svg, favicon.ico, icon-192.png, icon-512.png
+    ├── og/               # Social preview image
+    ├── thumbs/           # Generated responsive thumbnails
     └── wallpapers/
-        ├── abstract/   # slug-named files, e.g. mountain-blue.jpg
+        ├── abstract/     # slug-named originals, e.g. mountain-blue.jpg
         ├── amoled/  artwork/  cars/  cyberpunk/  games/  gradient/
         └── minimal/  nature/  shows/  silhouette/  space/
 ```
@@ -61,20 +75,35 @@ Opening `index.html` directly via `file://` works for browsing too (the service 
 { "id": "nature/my-sunset", "title": "My Sunset", "category": "nature", "src": "assets/wallpapers/nature/my-sunset.jpg" }
 ```
 
-It automatically appears in the feed, category gallery, search, counts and chips.
+3. Regenerate the derived files and validate:
 
-## Local storage keys
+```bash
+node scripts/build-thumbnails.mjs   # requires macOS `sips`
+node scripts/build-image-meta.mjs
+node scripts/build-pages.mjs
+node scripts/validate-catalogue.mjs
+```
+
+It then appears in the feed, category gallery, search, filters, counts, chips, sitemap and its own wallpaper page.
+
+## Deploying
+
+The site is static: upload the folder to any static host. Before deploying, replace the placeholder domain `https://wallora.example` in the canonical/Open Graph tags, `sitemap.xml`, `robots.txt` and `scripts/build-pages.mjs` with the real domain.
+
+## Local storage
 
 | Key | Purpose |
 | --- | --- |
 | `wallora-users` / `wallora-session` | Demo accounts and the signed-in session |
-| `wallora-uploads` | Wallpapers uploaded from the dashboard |
+| `wallora-db` (IndexedDB) | Uploaded wallpapers (blobs) |
 | `wallora-likes` | Wallpapers liked in the lightbox |
 | `wallora-theme` | Light/dark preference |
+| `wallora-follow-wallora` | Follow state |
+| `wallora-gate-at` (sessionStorage) | Last timed auth popup, so the 12-minute rule survives navigation |
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE).
+Apache License 2.0 for the code — see [LICENSE](LICENSE). Wallpaper images keep their creators' rights; see [credits.html](credits.html).
 
 ## Author
 
