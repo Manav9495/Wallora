@@ -1,0 +1,24 @@
+{
+  "name": "Wallora — Your wall, your story",
+  "short_name": "Wallora",
+  "description": "Hand-picked wallpapers for every screen — 91 wallpapers across 12 categories.",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#ffe9ef",
+  "theme_color": "#e60023",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

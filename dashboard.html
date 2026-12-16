@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your Wallora dashboard — upload wallpapers saved in this browser.">
+  <meta name="theme-color" content="#e60023">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <title>Dashboard — Wallora</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-name">Wallora</span></a>
+      <nav class="site-nav" data-nav aria-label="Primary"></nav>
+      <form class="header-search" id="header-search" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <input type="search" placeholder="Search wallpapers" aria-label="Search wallpapers">
+      </form>
+      <div class="header-actions">
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle colour theme" title="Toggle theme">☾</button>
+        <a class="btn btn-small" data-auth-link href="login.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="dashboard-layout">
+      <aside class="side-card" aria-label="Dashboard">
+        <h1 id="dash-welcome">Welcome</h1>
+        <p class="user-email" id="dash-user"></p>
+        <ul class="side-links">
+          <li><a href="#upload">Upload wallpaper</a></li>
+          <li><a href="#mine">My uploads</a></li>
+          <li><a href="index.html">Browse trending</a></li>
+          <li><a href="about.html">About Wallora</a></li>
+        </ul>
+        <button class="btn-ghost" id="logout-btn" type="button">Log out</button>
+      </aside>
+
+      <div>
+        <section class="panel" id="upload" aria-labelledby="upload-heading">
+          <h2 id="upload-heading">Upload a wallpaper</h2>
+          <p class="lede" style="font-size:0.98rem">Uploads are saved in this browser (demo storage) and appear instantly in the matching category gallery.</p>
+          <form id="upload-form">
+            <p class="form-error" id="upload-error" role="alert"></p>
+            <div>
+              <label for="upload-title">Title</label>
+              <input id="upload-title" type="text" placeholder="e.g. Sunset over the hills" required>
+            </div>
+            <div>
+              <label for="upload-category">Category</label>
+              <select id="upload-category"></select>
+            </div>
+            <div>
+              <label for="upload-file">Image file</label>
+              <input id="upload-file" type="file" accept="image/*" required>
+              <img id="upload-preview" alt="Upload preview" hidden>
+            </div>
+            <div><button class="btn" type="submit">Upload wallpaper</button></div>
+          </form>
+          <p class="form-success" id="upload-success" aria-live="polite"></p>
+        </section>
+
+        <section id="mine" aria-labelledby="mine-heading">
+          <div class="section-head"><h2 id="mine-heading">My uploads</h2></div>
+          <div class="masonry" id="uploads-grid"></div>
+          <p class="empty" id="uploads-empty">Nothing uploaded yet — add your first wallpaper above.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

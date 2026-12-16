@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Wallora">
+  <defs>
+    <linearGradient id="g" gradientUnits="userSpaceOnUse" x1="-46.85" y1="81.15" x2="558.85" y2="430.85">
+      <stop offset="0" stop-color="#e60023"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120.32" fill="url(#g)"/>
+  <path fill="#fff" d="M97.28 151.2 L169.61 151.2 L171.28 270.52 L220.11 151.2 L290.41 151.2 L293.37 270.52 L343.31 151.2 L414.35 151.2 L315.57 360.61 L245.27 360.61 L238.43 240.18 L183.11 360.61 L113.56 360.61 Z"/>
+</svg>

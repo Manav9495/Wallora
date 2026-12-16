@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Wallora — inspired by Manav Tyagi's trip to the USA. Meet the owner, UI/UX designer based in India & the USA behind the wallpaper platform.">
+  <meta name="theme-color" content="#e60023">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <title>About — Wallora</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-name">Wallora</span></a>
+      <nav class="site-nav" data-nav aria-label="Primary"></nav>
+      <form class="header-search" id="header-search" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+        <input type="search" placeholder="Search wallpapers" aria-label="Search wallpapers">
+      </form>
+      <div class="header-actions">
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle colour theme" title="Toggle theme">☾</button>
+        <a class="btn btn-small" data-auth-link href="login.html">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="about-page">
+    <div class="ab-wrap">
+
+      <!-- ============ HERO ============ -->
+      <section class="ab-hero">
+        <div class="ab-hero-copy">
+          <p class="eyebrow">About Wallora</p>
+          <h1 class="ab-display">Born from a trip<br>to the <em class="ab-serif grad">USA.</em></h1>
+          <p class="ab-lede"><strong>This platform is inspired by my trip to the USA — I will add USA images here soon.</strong> Mountains, coastlines, small towns and skylines, shot and collected along the way. Until that collection lands, Wallora is my hand-picked home for wallpapers worth looking at: preview free, save with a free account, and make every screen feel like yours.</p>
+          <div class="ab-hero-actions">
+            <a class="btn" href="index.html">Explore the collection</a>
+            <a class="ab-ghost-btn" href="#owner">Meet the owner <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="ab-hero-note">Curated by <strong>Manav Tyagi</strong> — UI/UX designer, India &amp; the USA.</p>
+        </div>
+        <div class="ab-hero-art" aria-hidden="true">
+          <div class="ab-frame ab-frame-1"><img src="assets/wallpapers/nature/wasatch-mountain.jpg" alt=""></div>
+          <div class="ab-frame ab-frame-2"><img src="assets/wallpapers/space/nebula-drift.jpg" alt=""></div>
+          <div class="ab-frame ab-frame-3"><img src="assets/wallpapers/silhouette/fox-sunset.jpg" alt=""></div>
+          <div class="ab-float"><span class="ab-float-dot"></span>USA Collection · Landing soon</div>
+        </div>
+      </section>
+
+      <!-- ============ STATS BAR ============ -->
+      <div class="ab-stats" role="list" aria-label="Wallora at a glance">
+        <div role="listitem"><strong>91</strong><span>Wallpapers curated</span></div>
+        <div role="listitem"><strong>12</strong><span>Categories</span></div>
+        <div role="listitem"><strong>3.5<i>+</i></strong><span>Years in design</span></div>
+        <div role="listitem"><strong><em>Soon</em></strong><span>USA trip photos</span></div>
+      </div>
+
+      <!-- ============ USA COLLECTION ============ -->
+      <section class="ab-section" aria-labelledby="usa-heading">
+        <div class="ab-sec-head"><span class="ab-sec-no">01</span><span class="ab-sec-rule"></span><span class="ab-sec-kicker">The story</span></div>
+        <div class="ab-usa">
+          <div class="ab-usa-media" aria-hidden="true">
+            <img src="assets/wallpapers/nature/wasatch-mountain.jpg" alt="">
+            <img src="assets/wallpapers/silhouette/fox-sunset.jpg" alt="">
+            <img src="assets/wallpapers/nature/autumn-leaf.jpg" alt="">
+          </div>
+          <span class="ab-usa-tag">USA · 2026</span>
+          <div class="ab-usa-content">
+            <span class="ab-pill">Coming soon</span>
+            <h2 id="usa-heading">The <em class="ab-serif">USA</em> Collection</h2>
+            <p>Photos from my USA trip — New Jersey neighbourhoods, national parks, road-trip stops and city skies — are on their way to Wallora. Watch this space.</p>
+            <div class="ab-usa-tags" aria-label="Collection themes">
+              <span>New Jersey</span><span>National parks</span><span>Road trips</span><span>City skies</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OWNER ============ -->
+      <section class="ab-section" id="owner" aria-labelledby="owner-heading">
+        <div class="ab-sec-head"><span class="ab-sec-no">02</span><span class="ab-sec-rule"></span><span class="ab-sec-kicker">Meet the owner</span></div>
+        <div class="ab-owner">
+          <div class="ab-owner-side">
+            <div class="ab-portrait">
+              <span aria-hidden="true">MT</span>
+              <img src="https://manavportfolio.in/Images/profile/manav-portrait.webp" alt="Manav Tyagi" onerror="this.remove()">
+              <span class="ab-avail"><span class="ab-dot" aria-hidden="true"></span>Available for work</span>
+            </div>
+            <dl class="ab-facts">
+              <div><dt>Based in</dt><dd>Vasundhara, Ghaziabad, India (IST)<br>Township of Washington, NJ, USA (ET)</dd></div>
+              <div><dt>Education</dt><dd>B.Tech, Computer Science &amp; Engineering — Monad University<br>Google UX Design Professional Certificate</dd></div>
+              <div><dt>Focus</dt><dd>SaaS · FinTech · Atomic design systems</dd></div>
+            </dl>
+          </div>
+          <div class="ab-owner-main">
+            <p class="ab-kicker">Founder &amp; curator</p>
+            <h2 class="ab-name" id="owner-heading">Manav Tyagi</h2>
+            <p class="ab-role">UI/UX Designer <span aria-hidden="true">·</span> SaaS &amp; FinTech <span aria-hidden="true">·</span> India &amp; the USA</p>
+            <p class="ab-bio">I’m a UI/UX designer with 3.5+ years of experience crafting scalable digital experiences, atomic design systems, and multi-tenant applications that connect and convert. Wallora is my personal playground for the other half of design — curation, imagery, and the small delight of a lock screen you actually love.</p>
+            <div class="ab-numbers">
+              <div><strong>3.5<i>+</i></strong><span>Years of UX experience</span></div>
+              <div><strong>+140<i>%</i></strong><span>B2B inquiries · Ayushi Elevators</span></div>
+              <div><strong>+22<i>%</i></strong><span>Conversion lift · Trade Udhar</span></div>
+            </div>
+            <p class="ab-toolkit-label">Toolkit</p>
+            <div class="ab-chips" aria-label="Skills">
+              <span>UX Research</span><span>Figma Design Systems</span><span>Tokenized CSS</span><span>WCAG Accessibility</span><span>HTML · CSS · JS</span><span>React</span><span>SaaS &amp; FinTech</span><span>AI Tools</span>
+            </div>
+            <div class="ab-links">
+              <a class="btn" href="https://manavportfolio.in/" target="_blank" rel="noopener">Visit my portfolio ↗</a>
+              <a class="btn-ghost" href="https://www.linkedin.com/in/manavtyagi0606/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="btn-ghost" href="https://github.com/Manav9495" target="_blank" rel="noopener">GitHub ↗</a>
+              <a class="btn-ghost" href="mailto:contact@manavportfolio.in">Email me</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="ab-section" id="contact" aria-labelledby="contact-heading">
+        <div class="ab-sec-head"><span class="ab-sec-no">03</span><span class="ab-sec-rule"></span><span class="ab-sec-kicker">Get in touch</span></div>
+        <div class="ab-contact">
+          <div class="ab-contact-left">
+            <h2 class="ab-contact-title" id="contact-heading">Have a wallpaper idea, a project, or just want to say <em class="ab-serif grad">hi?</em></h2>
+            <p class="ab-contact-sub">Requests, feedback and collaborations — reach me through any of these, or send a note with the form.</p>
+            <div class="ab-channels">
+              <a class="ab-channel" href="mailto:contact@manavportfolio.in">
+                <span class="ab-channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"></rect><path d="m3 7 9 6 9-6"></path></svg></span>
+                <span class="ab-channel-text"><small>Email</small><strong>contact@manavportfolio.in</strong></span>
+                <span class="ab-channel-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="ab-channel" href="https://manavportfolio.in/" target="_blank" rel="noopener">
+                <span class="ab-channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></span>
+                <span class="ab-channel-text"><small>Portfolio</small><strong>manavportfolio.in</strong></span>
+                <span class="ab-channel-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="ab-channel" href="https://www.linkedin.com/in/manavtyagi0606/" target="_blank" rel="noopener">
+                <span class="ab-channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-13h4v2.5A6 6 0 0 1 16 8z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></span>
+                <span class="ab-channel-text"><small>LinkedIn</small><strong>linkedin.com/in/manavtyagi0606</strong></span>
+                <span class="ab-channel-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a class="ab-channel" href="https://github.com/Manav9495" target="_blank" rel="noopener">
+                <span class="ab-channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"></path></svg></span>
+                <span class="ab-channel-text"><small>GitHub</small><strong>github.com/Manav9495</strong></span>
+                <span class="ab-channel-arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="ab-form-card">
+            <div class="ab-form-head">
+              <h3>Send a message</h3>
+              <p>Wallpaper requests, feedback, or just say hi.</p>
+            </div>
+            <form class="ab-form" id="contact-form">
+              <div class="ab-field"><label for="contact-name">Name</label><input id="contact-name" name="name" type="text" required autocomplete="name"></div>
+              <div class="ab-field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" required autocomplete="email"></div>
+              <div class="ab-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="4" required placeholder="Wallpaper requests, feedback, or just say hi…"></textarea></div>
+              <button class="btn ab-submit" type="submit">Send message <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="form-success" id="contact-success">Thanks — your message was noted. (Demo form: nothing was sent to a server. For a real reply, email contact@manavportfolio.in.)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CTA ============ -->
+      <section class="ab-cta" aria-label="Portfolio">
+        <p class="ab-cta-kicker">The portfolio</p>
+        <h2>Let’s build something<br><em>exceptional</em> together.</h2>
+        <p>Design systems, SaaS &amp; FinTech experiences, and products people love to use — explore the full story and case studies on my portfolio.</p>
+        <a class="btn btn-white" href="https://manavportfolio.in/" target="_blank" rel="noopener">Visit manavportfolio.in ↗</a>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" data-footer></footer>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
