@@ -50,7 +50,7 @@ Opening `index.html` directly via `file://` works for browsing too (the service 
 │   ├── auth.js           # Demo sign-up / login / reset validation
 │   └── dashboard.js      # Uploads, edit/delete, storage meter, likes
 ├── wallpapers/           # Generated SEO page per wallpaper
-├── designs/              # Feed redesign concepts — open designs/redesign.html and switch variants
+├── designs/              # Feed + layout concepts — open designs/redesign.html or designs/layouts.html
 ├── scripts/
 │   ├── build-thumbnails.mjs  # 480/960 px JPG + AVIF thumbnails
 │   ├── build-image-meta.mjs  # Regenerates js/image-meta.js
