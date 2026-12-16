@@ -30,8 +30,7 @@ Opening `index.html` directly via `file://` works for browsing too (the service 
 
 ```
 .
-├── index.html            # Home: intro screen → All Wallpapers feed
-├── gallery.html          # Template for categories and search (?category=amoled, ?search=moon)
+├── index.html            # The single feed page: intro → All Wallpapers, chips + search filter in place
 ├── about.html            # Story, owner profile, contact form (demo)
 ├── credits.html          # Credits, licensing and takedown contact
 ├── login.html            # Demo login + password reset dialog

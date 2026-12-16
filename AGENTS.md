@@ -5,7 +5,7 @@
 - **Dashboard is gated:** there is NO guest dashboard. The dashboard is only
   reachable after login or sign-up. Direct visits to `dashboard.html` without a
   session must redirect to `login.html?redirect=dashboard.html`.
-- **Landing flow:** the website opens on the infinite-scroll intro screen; scrolling/clicking dismisses it straight onto the **All Wallpapers** screen (`index.html`) — no hero/categories sections in between. The intro must reappear on every refresh. There is no "Home" nav item (the brand logo links home); guest nav is Explore + About only (Dashboard appears after login). Explore points to `index.html` (the post-intro All Wallpapers screen) and stays highlighted on both `index.html` and `gallery.html` views — `gallery.html` exists only as the category/search/deep-link template behind the chips, not as a separate landing destination.
+- **Landing flow:** the website opens on the infinite-scroll intro screen; scrolling/clicking dismisses it straight onto the **All Wallpapers** screen (`index.html`) — no hero/categories sections in between. The intro must reappear on every refresh. There is no "Home" nav item (the brand logo links home); guest nav is Explore + About only (Dashboard appears after login). Explore points to `index.html`, and `index.html` is the **only feed page**: category chips, search, orientation filter and sorting all work in place and keep `?category=` / `?search=` in the URL for sharing. Do not add a separate gallery page.
 - **Wallpaper behaviour:** clicking a wallpaper always opens the pin popup
   (lightbox/details). Browsing and previewing are free for guests.
 - **Downloads require an account:** guests clicking Save/Download (pin hover

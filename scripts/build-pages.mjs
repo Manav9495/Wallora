@@ -54,7 +54,7 @@ function page(w) {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/index.html` },
-      { "@type": "ListItem", position: 2, name: cat.label, item: `${SITE}/gallery.html?category=${w.category}` },
+      { "@type": "ListItem", position: 2, name: cat.label, item: `${SITE}/index.html?category=${w.category}` },
       { "@type": "ListItem", position: 3, name: w.title, item: url }
     ]
   };
@@ -93,7 +93,7 @@ function page(w) {
     <div class="header-inner">
       <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-name">Wallora</span></a>
       <nav class="site-nav" data-nav aria-label="Primary"></nav>
-      <form class="header-search" id="header-search" role="search" action="gallery.html">
+      <form class="header-search" id="header-search" role="search" action="index.html">
         <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
         <input type="search" name="search" placeholder="Search wallpapers" aria-label="Search wallpapers" autocomplete="off">
       </form>
@@ -107,7 +107,7 @@ function page(w) {
   <main class="wp-page" id="main" tabindex="-1">
     <nav class="wp-breadcrumb" aria-label="Breadcrumb">
       <a href="index.html">Home</a> <span aria-hidden="true">/</span>
-      <a href="gallery.html?category=${w.category}">${esc(cat.label)}</a> <span aria-hidden="true">/</span>
+      <a href="index.html?category=${w.category}">${esc(cat.label)}</a> <span aria-hidden="true">/</span>
       <span aria-current="page">${esc(w.title)}</span>
     </nav>
     <div class="wp-layout">
@@ -168,7 +168,7 @@ for (const w of wallpapers) {
   fs.writeFileSync(path.join(dir, slugOf(w.id) + ".html"), page(w));
 }
 
-const staticPages = ["index.html", "gallery.html", "about.html", "credits.html"];
+const staticPages = ["index.html", "about.html", "credits.html"];
 const urls = staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: "1.0" }))
   .concat(wallpapers.filter((w) => /^assets\/wallpapers\//.test(w.src)).map((w) => ({ loc: `${SITE}/wallpapers/${w.id}.html`, priority: "0.7" })));
 fs.writeFileSync(path.join(root, "sitemap.xml"),

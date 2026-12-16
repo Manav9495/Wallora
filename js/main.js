@@ -89,10 +89,10 @@
   var links = [{ label: "Explore", href: "index.html", key: "explore" }];
   links.push({ label: "About", href: "about.html", key: "about.html" });
   if (session) links.push({ label: "Dashboard", href: "dashboard.html", key: "dashboard.html" });
-  var EXPLORE_PAGES = ["index.html", "gallery.html", "wallpaper.html"];
+  var isExplorePage = page === "index.html" || pagePath.indexOf("wallpapers/") === 0;
   document.querySelectorAll("[data-nav]").forEach(function (nav) {
     nav.innerHTML = links.map(function (l) {
-      var active = l.key === "explore" ? EXPLORE_PAGES.indexOf(page) !== -1 : page === l.key;
+      var active = l.key === "explore" ? isExplorePage : page === l.key;
       return '<a class="nav-link' + (active ? " active" : "") + '" href="' + l.href + '"' + (active ? ' aria-current="page"' : "") + ">" + l.label + "</a>";
     }).join("");
   });
@@ -489,48 +489,61 @@
     });
   }
 
-  /* ----- header search ----- */
-  var headerSearch = byId("header-search");
-  if (headerSearch) {
-    headerSearch.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var q = headerSearch.querySelector("input").value.trim();
-      location.href = q ? "gallery.html?search=" + encodeURIComponent(q) : "gallery.html";
-    });
-  }
-
-  /* ----- category chips ----- */
-  function renderChips() {
-    var chipsEl = byId("category-chips");
-    if (!chipsEl) return;
-    var activeCat = page === "gallery.html" ? params.get("category") : null;
-    var chipItems = [{ id: "", label: "All", href: "gallery.html" }].concat(
-      categories.map(function (c) { return { id: c.id, label: c.label, href: "gallery.html?category=" + c.id }; })
-    );
-    chipsEl.innerHTML = chipItems.map(function (c) {
-      var n = c.id ? all.filter(function (w) { return w.category === c.id; }).length : all.length;
-      var isActive = c.id ? activeCat === c.id : (!activeCat && !params.get("search") && page === "gallery.html");
-      return '<a class="chip-link' + (isActive ? " active" : "") + '" href="' + c.href + '"' + (isActive ? ' aria-current="page"' : "") + ">" + esc(c.label) + '<span class="chip-count">' + n + "</span></a>";
-    }).join("");
-  }
-  renderChips();
-
-  /* ----- gallery / feed (index + gallery pages) ----- */
+  /* ----- one-page feed: chips + search + filters all work in place ----- */
   var galleryGrid = byId("gallery-grid");
-  var galleryState = { query: "", orientation: "", sort: "featured" };
-  var galleryBase = [];
+  var galleryState = {
+    category: params.get("category") || "",
+    query: (params.get("search") || "").trim(),
+    orientation: "",
+    sort: "featured"
+  };
+
   function sortItems(items) {
     if (galleryState.sort === "az") return items.slice().sort(function (a, b) { return a.title.localeCompare(b.title); });
     if (galleryState.sort === "za") return items.slice().sort(function (a, b) { return b.title.localeCompare(a.title); });
     if (galleryState.sort === "random") return items.slice().sort(function () { return Math.random() - 0.5; });
     return items;
   }
+  function syncFeedUrl() {
+    if (!window.history || !history.replaceState) return;
+    var url = new URL(location.href);
+    if (galleryState.category) url.searchParams.set("category", galleryState.category);
+    else url.searchParams.delete("category");
+    if (galleryState.query) url.searchParams.set("search", galleryState.query);
+    else url.searchParams.delete("search");
+    history.replaceState(null, "", url.toString());
+  }
+  function updateHero() {
+    var cat = categoryById[galleryState.category];
+    var query = galleryState.query.trim();
+    var eyebrow = byId("gallery-eyebrow");
+    var titleEl = byId("gallery-title");
+    var descEl = byId("gallery-desc");
+    var searchInput = byId("gallery-search");
+    if (eyebrow) eyebrow.textContent = cat ? "Category \u00b7 " + cat.label : (query ? "Search results" : "The collection");
+    if (titleEl) {
+      if (cat) titleEl.innerHTML = '<em class="hm-serif grad">' + esc(cat.label) + "</em> wallpapers";
+      else if (query) titleEl.innerHTML = 'Results for <em class="hm-serif grad">\u201c' + esc(query) + "\u201d</em>";
+      else titleEl.innerHTML = 'All <em class="hm-serif grad">wallpapers</em>';
+    }
+    if (descEl) {
+      descEl.textContent = cat
+        ? cat.description
+        : (query
+          ? "Showing titles that match your search across all " + categories.length + " categories."
+          : all.length + " hand-picked wallpapers across " + categories.length + " categories \u2014 preview for free, save with a free account.");
+    }
+    if (searchInput) {
+      if (searchInput.value !== galleryState.query) searchInput.value = galleryState.query;
+      searchInput.placeholder = cat ? "Search in " + cat.label + "\u2026" : "Search all wallpapers\u2026";
+    }
+    renderChips();
+  }
   function applyFilter(q) {
-    galleryState.query = q || "";
+    if (typeof q === "string") galleryState.query = q;
     var query = galleryState.query.trim().toLowerCase();
-    var cat = categoryById[params.get("category")];
-    var base = galleryBase.length ? galleryBase : all;
-    var items = base.filter(function (w) {
+    var items = all.filter(function (w) {
+      if (galleryState.category && w.category !== galleryState.category) return false;
       if (!query) return true;
       var c = categoryById[w.category] || {};
       return String(w.title).toLowerCase().indexOf(query) !== -1 ||
@@ -547,61 +560,90 @@
     var emptyEl = byId("gallery-empty");
     if (emptyEl) emptyEl.hidden = items.length !== 0;
     var clear = byId("clear-filters");
-    if (clear) clear.hidden = !(galleryState.query || galleryState.orientation || galleryState.sort !== "featured");
+    if (clear) clear.hidden = !(galleryState.category || galleryState.query || galleryState.orientation || galleryState.sort !== "featured");
     return items;
   }
+
+  /* ----- header search: filter in place on the feed, otherwise open it ----- */
+  var headerSearch = byId("header-search");
+  if (headerSearch) {
+    headerSearch.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = headerSearch.querySelector("input").value.trim();
+      if (galleryGrid) {
+        galleryState.category = "";
+        applyFilter(q);
+        updateHero();
+        syncFeedUrl();
+      } else {
+        location.href = q ? "index.html?search=" + encodeURIComponent(q) : "index.html";
+      }
+    });
+  }
+
+  /* ----- category chips ----- */
+  function renderChips() {
+    var chipsEl = byId("category-chips");
+    if (!chipsEl) return;
+    var chipItems = [{ id: "", label: "All" }].concat(
+      categories.map(function (c) { return { id: c.id, label: c.label }; })
+    );
+    chipsEl.innerHTML = chipItems.map(function (c) {
+      var n = c.id ? all.filter(function (w) { return w.category === c.id; }).length : all.length;
+      var isActive = c.id ? galleryState.category === c.id : !galleryState.category;
+      var href = c.id ? "index.html?category=" + c.id : "index.html";
+      return '<a class="chip-link' + (isActive ? " active" : "") + '" href="' + href + '" data-chip="' + c.id + '"' +
+        (isActive ? ' aria-current="page"' : "") + ">" + esc(c.label) + '<span class="chip-count">' + n + "</span></a>";
+    }).join("");
+    chipsEl.querySelectorAll("[data-chip]").forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        if (!galleryGrid) return; // other pages: follow the link to the feed
+        e.preventDefault();
+        galleryState.category = link.getAttribute("data-chip");
+        galleryState.query = "";
+        var headerInput = headerSearch && headerSearch.querySelector("input");
+        if (headerInput) headerInput.value = "";
+        applyFilter();
+        updateHero();
+        syncFeedUrl();
+      });
+    });
+  }
+  renderChips();
+
   if (galleryGrid) {
-    var category = params.get("category");
-    var search = (params.get("search") || "").trim();
-    var cat = categoryById[category];
-    var eyebrow = byId("gallery-eyebrow");
-    var titleEl = byId("gallery-title");
-    var descEl = byId("gallery-desc");
     var searchInput = byId("gallery-search");
-    galleryBase = cat ? all.filter(function (w) { return w.category === cat.id; }) : all.slice();
-    if (eyebrow) eyebrow.textContent = cat ? "Category \u00b7 " + cat.label : (search ? "Search results" : "The collection");
-    if (titleEl) {
-      if (cat) titleEl.innerHTML = '<em class="hm-serif grad">' + esc(cat.label) + "</em> wallpapers";
-      else if (search) titleEl.innerHTML = 'Results for <em class="hm-serif grad">\u201c' + esc(search) + "\u201d</em>";
-      else titleEl.innerHTML = 'All <em class="hm-serif grad">wallpapers</em>';
-    }
-    if (descEl) {
-      descEl.textContent = cat
-        ? cat.description
-        : (search
-          ? "Showing titles that match your search across all " + categories.length + " categories."
-          : all.length + " hand-picked wallpapers across " + categories.length + " categories \u2014 preview for free, save with a free account.");
-    }
-    if (searchInput) {
-      searchInput.value = search;
-      searchInput.placeholder = cat ? "Search in " + cat.label + "\u2026" : "Search all wallpapers\u2026";
-      searchInput.addEventListener("input", debounce(function () { applyFilter(searchInput.value); }, 160));
-    }
+    if (searchInput) searchInput.addEventListener("input", debounce(function () {
+      applyFilter(searchInput.value);
+      syncFeedUrl();
+    }, 160));
     var orientationSel = byId("filter-orientation");
     if (orientationSel) orientationSel.addEventListener("change", function () {
       galleryState.orientation = orientationSel.value;
-      applyFilter(galleryState.query);
+      applyFilter();
     });
     var sortSel = byId("filter-sort");
     if (sortSel) sortSel.addEventListener("change", function () {
       galleryState.sort = sortSel.value;
-      applyFilter(galleryState.query);
+      applyFilter();
     });
     var shuffleBtn = byId("shuffle-btn");
     if (shuffleBtn) shuffleBtn.addEventListener("click", function () {
       galleryState.sort = "random";
       if (sortSel) sortSel.value = "random";
-      applyFilter(galleryState.query);
+      applyFilter();
     });
     var clearBtn = byId("clear-filters");
     if (clearBtn) clearBtn.addEventListener("click", function () {
-      galleryState = { query: "", orientation: "", sort: "featured" };
+      galleryState = { category: "", query: "", orientation: "", sort: "featured" };
       if (orientationSel) orientationSel.value = "";
       if (sortSel) sortSel.value = "featured";
-      if (searchInput) searchInput.value = "";
-      applyFilter("");
+      applyFilter();
+      updateHero();
+      syncFeedUrl();
     });
-    applyFilter(search);
+    updateHero();
+    applyFilter();
   }
 
   /* ----- hero counts ----- */

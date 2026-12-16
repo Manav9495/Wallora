@@ -1000,6 +1000,10 @@ body.intro-locked { overflow: hidden; }
 .filter-select select:focus { outline: none; border-color: var(--text); box-shadow: 0 0 0 3px var(--pill); }
 .filter-controls .btn-ghost { padding: 0.52rem 1rem; font-size: 0.86rem; }
 .filter-controls .is-active { background: var(--text); color: var(--bg); }
+@media (min-width: 900px) {
+  /* Show every category tab on desktop instead of fading the last one off-screen. */
+  .chip-row { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+}
 
 .pin-res { display: inline-flex; align-items: center; gap: 0.3rem; font-variant-numeric: tabular-nums; }
 .pin-res svg { width: 13px; height: 13px; fill: currentColor; }

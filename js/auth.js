@@ -28,8 +28,8 @@
     return new URLSearchParams(location.search).get("redirect") || "";
   }
   function afterAuth() {
-    var dest = redirectParam();
-    var allowed = /^(index|gallery|dashboard|about|credits|wallpaper)\.html(\?.*)?$/.test(dest) ||
+    var dest = redirectParam().replace(/^gallery\.html/, "index.html");
+    var allowed = /^(index|dashboard|about|credits)\.html(\?.*)?$/.test(dest) ||
       /^wallpapers\/[a-z0-9-]+\/[a-z0-9-]+\.html(\?.*)?$/.test(dest);
     return allowed ? dest : "dashboard.html";
   }
