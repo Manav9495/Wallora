@@ -54,7 +54,7 @@
     <p class="noscript-note">Wallora needs JavaScript to render the gallery. <a
         href="index.html?category=abstract">Browse by category</a>.</p>
   </noscript>
-  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Wallora">
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Wallora" tabindex="-1">
     <div class="intro-columns">
       <div class="intro-track">
         <img src="assets/thumbs/space/nebula-drift-480.jpg"
@@ -156,16 +156,24 @@
     <div class="intro-shade"></div>
     <div class="intro-center">
       <p class="intro-kicker">The wallpaper collection</p>
-      <span class="brand-mark brand-mark-lg">W</span>
       <p class="intro-title">Wallora</p>
       <p class="intro-tag">Your wall, your story.</p>
-      <button class="btn intro-explore" id="intro-explore" type="button">Start exploring</button>
-      <p class="intro-hint" aria-hidden="true">Scroll down</p>
+      <button class="btn intro-explore" id="intro-explore" type="button">
+        <span>Start exploring</span>
+        <span class="intro-explore-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="m13 6 6 6-6 6"></path>
+          </svg>
+        </span>
+      </button>
     </div>
     <div class="intro-meta" aria-hidden="true">
-      <span><span data-count="wallpapers">91</span> wallpapers · <span data-count="categories">12</span>
-        categories</span>
-      <span>Curated by Manav Tyagi</span>
+      <span class="intro-meta-side"><span data-count="wallpapers">91</span> wallpapers <span
+          class="intro-meta-dot">·</span> <span data-count="categories">12</span> categories</span>
+      <span class="intro-hint"><span>Scroll to explore</span><span class="intro-hint-track"></span></span>
+      <span class="intro-meta-side intro-meta-right">Curated by Manav Tyagi</span>
     </div>
   </div>
 
