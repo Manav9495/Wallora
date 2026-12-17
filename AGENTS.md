@@ -20,6 +20,7 @@
   12 minutes (skip while any dialog is open, page hidden, or on auth pages).
 - Auth is a browser-local demo (`localStorage` keys `wallora-users`,
   `wallora-session`) — no server. Don't claim otherwise in UI copy.
+- **Shared look (all pages):** every page mounts the common animated Prism WebGL backdrop (`js/prism.js` + `.prism-bg`, CSS fallback gradient when WebGL is unavailable) and uses the Liquid Glass surface tokens in `css/main.css`. Dark is the default theme; light is opt-in via `data-theme="light"` (stored in `wallora-theme`). Keep page/body backgrounds transparent so Prism stays visible behind the glass, keep the theme pre-paint script in `<head>` and `<div class="prism-bg">` as the first `<body>` child — including in `scripts/build-pages.mjs` before regenerating wallpaper pages.
 - Stack: static HTML/CSS/JS, catalogue in `js/data.js`, images in
   `assets/wallpapers/<category>/<slug>.jpg`. Keep paths relative for the PWA.
 - After CSS/JS changes, bump the cache name in `service-worker.js`.

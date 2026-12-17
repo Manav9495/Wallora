@@ -31,11 +31,9 @@
   /* ----- theme (system default, persisted toggle) ----- */
   var storedTheme = null;
   try { storedTheme = localStorage.getItem("wallora-theme"); } catch (e) { /* private mode */ }
-  if (storedTheme) document.documentElement.dataset.theme = storedTheme;
-  var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  if (storedTheme === "light" || storedTheme === "dark") document.documentElement.dataset.theme = storedTheme;
   function currentTheme() {
-    if (document.documentElement.dataset.theme) return document.documentElement.dataset.theme;
-    return darkQuery.matches ? "dark" : "light";
+    return document.documentElement.dataset.theme === "light" ? "light" : "dark";
   }
   function syncTheme() {
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
@@ -43,7 +41,7 @@
       btn.setAttribute("aria-pressed", currentTheme() === "dark" ? "true" : "false");
     });
     document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-      meta.setAttribute("content", currentTheme() === "dark" ? "#111111" : "#e60023");
+      meta.setAttribute("content", currentTheme() === "dark" ? "#07070d" : "#f3eff7");
     });
   }
   document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
@@ -54,7 +52,6 @@
       syncTheme();
     });
   });
-  if (darkQuery.addEventListener) darkQuery.addEventListener("change", function () { if (!document.documentElement.dataset.theme) syncTheme(); });
   syncTheme();
 
   /* ----- toast ----- */
