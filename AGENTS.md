@@ -8,6 +8,11 @@
 - **Landing flow:** the website opens on the infinite-scroll intro screen; scrolling/clicking dismisses it straight onto the **All Wallpapers** screen (`index.html`) — no hero/categories sections in between. The intro must reappear on every refresh. There is no "Home" nav item (the brand logo links home); guest nav is Explore + About only (Dashboard appears after login). Explore points to `index.html`, and `index.html` is the **only feed page**: category chips, search, orientation filter and sorting all work in place and keep `?category=` / `?search=` in the URL for sharing. Do not add a separate gallery page.
 - **Wallpaper behaviour:** clicking a wallpaper always opens the pin popup
   (lightbox/details). Browsing and previewing are free for guests.
+- **No new pages for updates:** never create a new page for updates, redesigns,
+  concepts, previews or demos (no `gallery.html`, `designs/`, redesign preview,
+  changelog, etc.). Apply every change directly to the existing main pages of
+  the project — `index.html` and the shared `css/main.css` / `js/main.js` — so
+  the live site is always the single source of truth.
 - **Downloads require an account:** guests clicking Save/Download (pin hover
   buttons or popup button) must get the auth-gate popup (login / sign-up)
   instead of a download. After login/sign-up, return the user to where they were.
