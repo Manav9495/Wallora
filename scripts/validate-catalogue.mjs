@@ -61,7 +61,9 @@ const htmlFiles = [];
 })(".");
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
-  const base = file.startsWith("wallpapers/") ? "" : path.dirname(file);
+  const dir = path.dirname(file);
+  const baseTag = html.match(/<base\s+href="([^"]+)"/i);
+  const base = baseTag ? path.normalize(path.join(dir, baseTag[1])) : dir;
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     let target = match[1].split("#")[0].split("?")[0];
     if (!target || /^(https?:|mailto:|data:|javascript:|\/\/)/.test(target)) continue;

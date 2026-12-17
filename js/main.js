@@ -686,7 +686,7 @@
       document.body.classList.remove("intro-locked");
       setBackgroundInert(false);
       var main = document.getElementById("main");
-      if (main && intro.contains(document.activeElement)) main.focus();
+      if (main && intro.contains(document.activeElement)) main.focus({ preventScroll: true });
       setTimeout(function () { intro.classList.add("intro-gone"); }, 950);
     }
     var safetyTimer = null;
