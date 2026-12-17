@@ -41,10 +41,11 @@
   --glass-shadow: 0 34px 80px -38px rgba(0, 0, 0, 0.9), 0 10px 26px -18px rgba(0, 0, 0, 0.55);
   --glass-inset: inset 0 1px 0 var(--glass-edge), inset 0 -1px 0 rgba(255, 255, 255, 0.045), inset 0 0 0 1px rgba(255, 255, 255, 0.035);
   --prism-base:
-    radial-gradient(110% 80% at 50% -10%, rgba(255, 51, 85, 0.09), transparent 62%),
-    radial-gradient(90% 70% at 92% 100%, rgba(96, 120, 255, 0.08), transparent 64%),
+    radial-gradient(110% 80% at 50% -10%, rgba(255, 51, 85, 0.12), transparent 62%),
+    radial-gradient(90% 70% at 92% 100%, rgba(255, 138, 61, 0.1), transparent 64%),
     #07070d;
   --prism-veil:
+    linear-gradient(rgba(7, 7, 13, 0.22), rgba(7, 7, 13, 0.22)),
     radial-gradient(ellipse 78% 68% at 50% 44%, transparent 30%, rgba(7, 7, 13, 0.22) 70%, rgba(7, 7, 13, 0.66) 100%),
     linear-gradient(180deg, rgba(7, 7, 13, 0.52) 0%, transparent 20%, transparent 72%, rgba(7, 7, 13, 0.72) 100%);
 }
@@ -1072,7 +1073,7 @@ body.intro-locked { overflow: hidden; }
   display: flex; flex-wrap: wrap; align-items: end; gap: 0.55rem;
   margin: 0.2rem 0 1.2rem;
 }
-.filter-select { display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.78rem; font-weight: 750; color: var(--text-soft); }
+.filter-select { display: flex; flex-direction: column; gap: 0.28rem; font-size: 0.78rem; font-weight: 750; color: var(--text); }
 .filter-select select {
   background: var(--field-bg); color: var(--text); border: 1px solid var(--border);
   border-radius: 999px; padding: 0.52rem 0.95rem; font-size: 0.86rem; font-weight: 650; cursor: pointer;

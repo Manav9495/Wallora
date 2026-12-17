@@ -181,8 +181,9 @@
     scale: 3.6,
     hueShift: 0,
     colorFrequency: 1,
-    colors: [],
-    saturation: 1.5,
+    // Wallora brand palette: wine → red → primary red → amber → rose → plum
+    colors: ["#3d0b1e", "#e60023", "#ff3355", "#ff8a3d", "#ffb3c1", "#5a0f2d"],
+    saturation: 1.25,
     timeScale: 0.5,
     interactive: true,
     hoverStrength: 2,

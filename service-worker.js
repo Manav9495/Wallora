@@ -1,5 +1,5 @@
 /* Wallora service worker — relative paths only, works on any host/path. */
-const CACHE_NAME = "wallora-v37";
+const CACHE_NAME = "wallora-v38";
 const IMAGE_CACHE = "wallora-images-v1";
 const FONT_CACHE = "wallora-fonts-v1";
 const IMAGE_LIMIT = 90;
