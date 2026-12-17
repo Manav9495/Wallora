@@ -69,8 +69,6 @@
     "uniform float uSaturation;\n" +
     "uniform mat3 uHue;\n" +
     "uniform int uUseHue;\n" +
-    "uniform float uLight;\n" +
-    "uniform float uNeutral;\n" +
     "out vec4 outColor;\n" +
     "\n" +
     "const vec4 PHASE_COS = vec4(1.0, 0.5403023058681398, -0.4161468365471424, -0.9899924966004454);\n" +
@@ -113,16 +111,7 @@
     "  vec4 e = exp(2.0 * raw);\n" +
     "  vec4 mapped = (e - 1.0) / (e + 1.0);\n" +
     "  vec2 seed = gl_FragCoord.xy + vec2(uTime);\n" +
-    "  if (uLight > 0.5) {\n" +
-    "    float peak = max(raw.r, max(raw.g, raw.b));\n" +
-    "    vec3 hue = grade(raw.rgb / max(peak, 1e-6), seed);\n" +
-    "    vec3 ink = pow(hue, vec3(1.5)) * mix(0.86, 0.32, uNeutral);\n" +
-    "    float strength = max(mapped.r, max(mapped.g, mapped.b)) * mapped.a;\n" +
-    "    float cover = clamp(strength * 0.95 + (rand(seed.yx) - 0.5) * uNoise * 0.5, 0.0, 1.0);\n" +
-    "    outColor = vec4(ink * cover, cover);\n" +
-    "  } else {\n" +
-    "    outColor = vec4(grade(mapped.rgb, seed) * mapped.a, mapped.a);\n" +
-    "  }\n" +
+    "  outColor = vec4(grade(mapped.rgb, seed) * mapped.a, mapped.a);\n" +
     "}";
 
   function clamp(value, min, max) {
@@ -200,7 +189,6 @@
     inertia: 0.05,
     intro: true,
     resolution: window.innerWidth <= 760 ? 0.5 : 0.62,
-    lightMode: document.documentElement.dataset.theme === "light",
     dpr: Math.min(window.devicePixelRatio || 1, 1.5)
   };
   var time = 0;
@@ -209,20 +197,6 @@
   var last = 0;
   var visible = true;
   var paletteKey = "";
-
-  function syncThemeMode() {
-    var light = document.documentElement.dataset.theme === "light";
-    if (settings.lightMode === light) return;
-    settings.lightMode = light;
-    draw();
-    wake();
-  }
-  if ("MutationObserver" in window) {
-    new MutationObserver(syncThemeMode).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"]
-    });
-  }
 
   function rotation(yaw, pitch, roll) {
     var cy = Math.cos(yaw);
@@ -335,8 +309,6 @@
       HUE_W.map(function (w, i) { return w + HUE_U[i] * c + HUE_V[i] * sn; })
     );
     gl.uniform1i(u.uUseHue, Math.abs(settings.hueShift) > 0.0001 ? 1 : 0);
-    gl.uniform1f(u.uLight, settings.lightMode ? 1 : 0);
-    gl.uniform1f(u.uNeutral, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 

@@ -48,48 +48,6 @@
     radial-gradient(ellipse 78% 68% at 50% 44%, transparent 30%, rgba(7, 7, 13, 0.22) 70%, rgba(7, 7, 13, 0.66) 100%),
     linear-gradient(180deg, rgba(7, 7, 13, 0.52) 0%, transparent 20%, transparent 72%, rgba(7, 7, 13, 0.72) 100%);
 }
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f3eff7;
-  --bg-soft: rgba(255, 255, 255, 0.46);
-  --surface: rgba(255, 255, 255, 0.62);
-  --surface-solid: #ffffff;
-  --text: #16111f;
-  --text-soft: #5d566d;
-  --primary: #e60023;
-  --primary-dark: #c8001e;
-  --primary-soft: rgba(230, 0, 35, 0.1);
-  --bg-pink: rgba(255, 233, 239, 0.65);
-  --accent-grad: linear-gradient(120deg, #e60023, #f97316);
-  --search-bg: rgba(255, 255, 255, 0.48);
-  --field-bg: rgba(255, 255, 255, 0.58);
-  --border: rgba(22, 17, 31, 0.12);
-  --pill: rgba(255, 255, 255, 0.48);
-  --pill-hover: rgba(255, 255, 255, 0.72);
-  --shadow-soft: 0 10px 26px -18px rgba(31, 20, 45, 0.35);
-  --shadow-lift: 0 36px 90px -38px rgba(31, 20, 45, 0.45);
-  --line-soft: rgba(22, 17, 31, 0.09);
-  --line-strong: rgba(22, 17, 31, 0.17);
-  --accent-text: #c8001e;
-  --success-bg: #e6f4ea;
-  --success-text: #137333;
-  --glass-tint: rgba(255, 255, 255, 0.4);
-  --glass-tint-strong: rgba(255, 255, 255, 0.64);
-  --glass-tint-soft: rgba(255, 255, 255, 0.32);
-  --glass-fill: linear-gradient(145deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.34) 45%, rgba(255, 255, 255, 0.6));
-  --glass-fill-strong: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.48) 45%, rgba(255, 255, 255, 0.72));
-  --glass-border: rgba(255, 255, 255, 0.72);
-  --glass-edge: rgba(255, 255, 255, 0.98);
-  --glass-shadow: 0 34px 80px -40px rgba(39, 25, 55, 0.38), 0 10px 26px -18px rgba(39, 25, 55, 0.18);
-  --glass-inset: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
-  --prism-base:
-    radial-gradient(110% 80% at 50% -10%, rgba(230, 0, 35, 0.08), transparent 62%),
-    radial-gradient(90% 70% at 92% 100%, rgba(96, 120, 255, 0.1), transparent 64%),
-    #f3eff7;
-  --prism-veil:
-    radial-gradient(ellipse 80% 70% at 50% 44%, rgba(255, 255, 255, 0.1) 18%, rgba(247, 244, 252, 0.6) 68%, rgba(247, 244, 252, 0.82) 100%),
-    linear-gradient(180deg, rgba(247, 244, 252, 0.62) 0%, transparent 20%, transparent 70%, rgba(247, 244, 252, 0.82) 100%);
-}
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; scrollbar-gutter: stable; background: var(--prism-base); }
@@ -504,7 +462,6 @@ h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -0.025em; font-wei
 }
 .password-wrap button:hover { background: var(--pill); color: var(--text); }
 .error-text { display: none; color: #ff8fa3; font-size: 0.85rem; margin-top: 0.3rem; font-weight: 550; }
-:root[data-theme="light"] .error-text { color: var(--primary-dark); }
 .field.invalid input { border-color: var(--primary); }
 .field.invalid .error-text { display: block; }
 .form-links { display: flex; justify-content: space-between; gap: 1rem; margin: 0.3rem 0 1.15rem; font-size: 0.92rem; color: var(--text-soft); }
@@ -809,7 +766,7 @@ h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -0.025em; font-wei
 .ab-cta .btn-white { background: #fff; color: #111; padding: 0.95rem 1.8rem; }
 .ab-cta .btn-white:hover { background: #ffe4e9; }
 
-/* accent text (light theme override lives in :root[data-theme="light"]) */
+/* section numerals */
 .ab-sec-no { color: var(--accent-text); }
 
 /* responsive */
@@ -1271,7 +1228,6 @@ body.intro-locked { overflow: hidden; }
   background: var(--prism-veil);
 }
 .prism-bg.prism-fallback .prism-canvas { display: none; }
-:root[data-theme="light"] .prism-canvas { opacity: 0.6; }
 
 /* Shared glass fill + hairline + specular inset + depth */
 .site-header,
@@ -1378,28 +1334,6 @@ body.intro-locked { overflow: hidden; }
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-inset);
   color: var(--text);
-}
-
-:root[data-theme="light"] .header-search input,
-:root[data-theme="light"] .toolbar input,
-:root[data-theme="light"] .field input,
-:root[data-theme="light"] .field select,
-:root[data-theme="light"] .ab-field input,
-:root[data-theme="light"] .ab-field textarea,
-:root[data-theme="light"] .panel input,
-:root[data-theme="light"] .panel select,
-:root[data-theme="light"] .panel textarea,
-:root[data-theme="light"] .filter-select select,
-:root[data-theme="light"] .icon-btn,
-:root[data-theme="light"] .btn-ghost,
-:root[data-theme="light"] .lb-action-btn,
-:root[data-theme="light"] .lb-follow,
-:root[data-theme="light"] .wp-share,
-:root[data-theme="light"] .wp-like,
-:root[data-theme="light"] .ab-ghost-btn,
-:root[data-theme="light"] .upload-item-actions button,
-:root[data-theme="light"] .upload-item-actions a {
-  border-color: rgba(22, 17, 31, 0.14);
 }
 
 .lb-specs div,
@@ -1592,11 +1526,6 @@ body.intro-locked { overflow: hidden; }
     --glass-tint-strong: rgba(8, 7, 16, 0.95);
     --glass-tint-soft: rgba(14, 13, 24, 0.8);
   }
-  :root[data-theme="light"] {
-    --glass-tint: rgba(255, 255, 255, 0.92);
-    --glass-tint-strong: rgba(255, 255, 255, 0.96);
-    --glass-tint-soft: rgba(255, 255, 255, 0.84);
-  }
 }
 
 /* Accessibility preferences */
@@ -1606,11 +1535,6 @@ body.intro-locked { overflow: hidden; }
     --glass-tint-strong: rgba(8, 7, 16, 0.97);
     --glass-tint-soft: rgba(14, 13, 24, 0.88);
   }
-  :root[data-theme="light"] {
-    --glass-tint: rgba(255, 255, 255, 0.95);
-    --glass-tint-strong: rgba(255, 255, 255, 0.98);
-    --glass-tint-soft: rgba(255, 255, 255, 0.9);
-  }
   .prism-canvas { opacity: 0.35; }
 }
 @media (prefers-contrast: more) {
@@ -1618,11 +1542,6 @@ body.intro-locked { overflow: hidden; }
     --glass-border: rgba(255, 255, 255, 0.42);
     --glass-edge: rgba(255, 255, 255, 0.65);
     --text-soft: #d8d4e6;
-  }
-  :root[data-theme="light"] {
-    --glass-border: rgba(22, 17, 31, 0.35);
-    --glass-edge: rgba(22, 17, 31, 0.5);
-    --text-soft: #3c354a;
   }
   .prism-canvas { opacity: 0.5; }
 }
@@ -1643,7 +1562,6 @@ body.intro-locked { overflow: hidden; }
     backdrop-filter: blur(16px) saturate(1.45);
   }
   .prism-canvas { opacity: 0.8; }
-  :root[data-theme="light"] .prism-canvas { opacity: 0.55; }
   .ab-stats { padding: 0.3rem 0.7rem; }
   .ab-stats > div { padding: 0.9rem 0.8rem; }
   .ab-stats > div:first-child { padding-left: 0.8rem; }

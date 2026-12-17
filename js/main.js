@@ -1,4 +1,4 @@
-/* Wallora — shared UI: theme, nav, footer, gallery, lightbox, auth gate, PWA. */
+/* Wallora — shared UI: nav, footer, gallery, lightbox, auth gate, PWA. */
 (function () {
   "use strict";
 
@@ -27,32 +27,6 @@
       timer = setTimeout(function () { fn.apply(null, args); }, wait);
     };
   }
-
-  /* ----- theme (system default, persisted toggle) ----- */
-  var storedTheme = null;
-  try { storedTheme = localStorage.getItem("wallora-theme"); } catch (e) { /* private mode */ }
-  if (storedTheme === "light" || storedTheme === "dark") document.documentElement.dataset.theme = storedTheme;
-  function currentTheme() {
-    return document.documentElement.dataset.theme === "light" ? "light" : "dark";
-  }
-  function syncTheme() {
-    document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
-      btn.textContent = currentTheme() === "dark" ? "\u2600" : "\u263e";
-      btn.setAttribute("aria-pressed", currentTheme() === "dark" ? "true" : "false");
-    });
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
-      meta.setAttribute("content", currentTheme() === "dark" ? "#07070d" : "#f3eff7");
-    });
-  }
-  document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var next = currentTheme() === "dark" ? "light" : "dark";
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem("wallora-theme", next); } catch (e) { /* ignore */ }
-      syncTheme();
-    });
-  });
-  syncTheme();
 
   /* ----- toast ----- */
   var toastEl = null;

@@ -59,14 +59,14 @@ function page(w) {
     ]
   };
   return `<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <base href="../../">
   <title>${esc(w.title)} Wallpaper \u2014 ${esc(cat.label)} | Wallora</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="theme-color" content="#e60023">
+  <meta name="theme-color" content="#07070d">
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Wallora">
@@ -82,7 +82,6 @@ function page(w) {
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="manifest" href="manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,400..900;1,14..32,400..900&display=swap" rel="stylesheet">
-  <script>try{var t=localStorage.getItem("wallora-theme");if(t==="light")document.documentElement.dataset.theme="light";}catch(e){}</script>
   <link rel="stylesheet" href="css/main.css">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>
@@ -100,7 +99,6 @@ function page(w) {
         <input type="search" name="search" placeholder="Search wallpapers" aria-label="Search wallpapers" autocomplete="off">
       </form>
       <div class="header-actions">
-        <button class="icon-btn" data-theme-toggle aria-label="Toggle colour theme" title="Toggle theme">\u263e</button>
         <a class="btn btn-small" data-auth-link href="login.html">Log in</a>
       </div>
     </div>

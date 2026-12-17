@@ -10,7 +10,7 @@
 - **Static wallpaper pages** — every wallpaper has its own SEO page at `wallpapers/<category>/<slug>.html` with title, preview, specs, download, share, like and related wallpapers
 - **Live search + filters** — from the header or the explore toolbar, across titles and categories, with phone/desktop orientation filters and A–Z / random sorting
 - **Editorial About page** and a **Credits & licensing page**
-- **Dark mode** — follows your system setting, with a manual toggle that remembers your choice
+- **Dark-only Liquid Glass design** — every page shares an animated Prism WebGL backdrop under dark glass cards, header dock, dialogs and panels
 - **Accounts gate downloads & dashboard** — browsing and previewing are free; downloading needs a free account (guests get an account popup on download, on dashboard access, and every 12 minutes while browsing). Sign up / log in, and you're returned to exactly where you were. Everything is stored only in your browser (`localStorage` + IndexedDB); there is no server.
 - **Dashboard uploads** — drag-and-drop, automatic downscaling of large photos, edit/delete, storage meter and a liked-wallpaper shelf
 - **Installable, offline PWA** — service worker with a bounded image cache, install prompt and update toast
@@ -41,12 +41,13 @@ Opening `index.html` directly via `file://` works for browsing too (the service 
 ├── service-worker.js     # Offline cache (core + bounded image/font caches)
 ├── robots.txt / sitemap.xml
 ├── css/
-│   └── main.css          # All styles (light/dark themes, responsive)
+│   └── main.css          # All styles (dark theme, Liquid Glass, Prism background, responsive)
 ├── js/
 │   ├── data.js           # Catalogue: categories + wallpapers + credits
 │   ├── image-meta.js     # Generated: intrinsic size + orientation per wallpaper
 │   ├── store.js          # Session, accounts, likes and IndexedDB uploads
-│   ├── main.js           # Nav, theme, gallery, lightbox, auth gate, PWA
+│   ├── main.js           # Nav, gallery, lightbox, auth gate, PWA
+│   ├── prism.js          # Shared Prism WebGL background (all pages)
 │   ├── auth.js           # Demo sign-up / login / reset validation
 │   └── dashboard.js      # Uploads, edit/delete, storage meter, likes
 ├── wallpapers/           # Generated SEO page per wallpaper
@@ -96,7 +97,6 @@ The site is static: upload the folder to any static host. Before deploying, repl
 | `wallora-users` / `wallora-session` | Demo accounts and the signed-in session |
 | `wallora-db` (IndexedDB) | Uploaded wallpapers (blobs) |
 | `wallora-likes` | Wallpapers liked in the lightbox |
-| `wallora-theme` | Light/dark preference |
 | `wallora-follow-wallora` | Follow state |
 | `wallora-gate-at` (sessionStorage) | Last timed auth popup, so the 12-minute rule survives navigation |
 
