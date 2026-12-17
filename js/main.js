@@ -672,6 +672,9 @@
   if (intro) {
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var introDone = false;
+    var SCROLL_KEYS = ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " ", "Spacebar"];
+    var safetyTimer = null;
+    var hideTimer = null;
     var siblings = [document.querySelector(".site-header"), byId("main"), document.querySelector("[data-footer]")].filter(Boolean);
     function setBackgroundInert(value) {
       siblings.forEach(function (el) {
@@ -679,24 +682,55 @@
         else el.removeAttribute("inert");
       });
     }
+    function pinTop() {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+    function keepAtTop() {
+      if (!intro.classList.contains("intro-gone")) pinTop();
+    }
+    function blockScroll(e) {
+      if (e.type === "keydown" && SCROLL_KEYS.indexOf(e.key) === -1) return;
+      e.preventDefault();
+    }
+    function stopBlockingScroll() {
+      window.removeEventListener("wheel", blockScroll);
+      window.removeEventListener("touchmove", blockScroll);
+      window.removeEventListener("keydown", blockScroll);
+      window.removeEventListener("scroll", keepAtTop);
+    }
     function dismissIntro() {
       if (introDone) return;
       introDone = true;
       intro.classList.add("intro-hide");
-      document.body.classList.remove("intro-locked");
       setBackgroundInert(false);
       var main = document.getElementById("main");
       if (main && intro.contains(document.activeElement)) main.focus({ preventScroll: true });
-      setTimeout(function () { intro.classList.add("intro-gone"); }, 950);
+      clearTimeout(safetyTimer);
+      /* Swallow the dismissing wheel / touch / key gesture while the intro sweeps away,
+         so the feed stays exactly at the top. */
+      window.addEventListener("wheel", blockScroll, { passive: false });
+      window.addEventListener("touchmove", blockScroll, { passive: false });
+      window.addEventListener("keydown", blockScroll);
+      window.addEventListener("scroll", keepAtTop, { passive: true });
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(function () {
+        stopBlockingScroll();
+        pinTop();
+        intro.classList.add("intro-gone");
+        document.body.classList.remove("intro-locked");
+      }, 950);
     }
-    var safetyTimer = null;
     function showIntro() {
       if (reduced) return;
       introDone = false;
+      clearTimeout(safetyTimer);
+      clearTimeout(hideTimer);
+      stopBlockingScroll();
       intro.classList.remove("intro-hide", "intro-gone");
       document.body.classList.add("intro-locked");
       setBackgroundInert(true);
-      clearTimeout(safetyTimer);
+      pinTop();
+      window.addEventListener("scroll", keepAtTop, { passive: true });
       safetyTimer = setTimeout(dismissIntro, 20000);
       var exploreBtn = byId("intro-explore");
       if (exploreBtn) exploreBtn.focus();
@@ -704,11 +738,12 @@
     if (reduced) {
       intro.remove();
     } else {
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       showIntro();
       window.addEventListener("wheel", dismissIntro, { passive: true });
       window.addEventListener("touchmove", dismissIntro, { passive: true });
       window.addEventListener("keydown", function (e) {
-        if (["ArrowDown", "PageDown", " "].indexOf(e.key) !== -1) dismissIntro();
+        if (SCROLL_KEYS.indexOf(e.key) !== -1) dismissIntro();
       });
       var introBtn = byId("intro-explore");
       if (introBtn) introBtn.addEventListener("click", dismissIntro);
