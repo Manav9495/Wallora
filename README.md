@@ -5,7 +5,7 @@
 ## Features
 
 - **12 categories, 91 wallpapers** — Abstract, AMOLED, Artwork, Cars, Cyberpunk, Games, Gradient, Minimal, Nature, Shows, Silhouette, Space
-- **Intro → All Wallpapers home** — the opening screen is an infinite-scrolling wallpaper marquee; scrolling, clicking or tapping sweeps it away to reveal the All Wallpapers feed (category chips, search, orientation filter, sorting, masonry grid)
+- **Prism intro → All Wallpapers home** — the opening screen presents the live Prism in a glass stage; it expands into the page backdrop and reveals the All Wallpapers feed (category chips, search, orientation filter, sorting, masonry grid) — automatically after a short beat, or immediately on scroll/click/tap
 - **Full-screen preview lightbox** — prev/next navigation (arrow keys and swipe), likes, related wallpapers, resolution/format/license specs and one-click download at full resolution
 - **Static wallpaper pages** — every wallpaper has its own SEO page at `wallpapers/<category>/<slug>.html` with title, preview, specs, download, share, like and related wallpapers
 - **Live search + filters** — from the header or the explore toolbar, across titles and categories, with phone/desktop orientation filters and A–Z / random sorting

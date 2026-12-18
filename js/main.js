@@ -662,13 +662,15 @@
     });
   }
 
-  /* ----- intro screen: infinite wallpaper scroll, sweeps away on scroll ----- */
+  /* ----- intro screen: Prism stage that recedes into the backdrop, then the feed opens ----- */
   var intro = byId("intro");
   if (intro) {
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var introDone = false;
     var SCROLL_KEYS = ["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " ", "Spacebar"];
     var safetyTimer = null;
+    var autoTimer = null;
+    var revealTimer = null;
     var hideTimer = null;
     var siblings = [document.querySelector(".skip-link"), document.querySelector(".site-header"), byId("main"), document.querySelector("[data-footer]")].filter(Boolean);
     function setBackgroundInert(value) {
@@ -696,13 +698,13 @@
     function dismissIntro() {
       if (introDone) return;
       introDone = true;
-      intro.classList.add("intro-hide");
-      setBackgroundInert(false);
-      var main = document.getElementById("main");
-      if (main && intro.contains(document.activeElement)) main.focus({ preventScroll: true });
       clearTimeout(safetyTimer);
-      /* Swallow the dismissing wheel / touch / key gesture while the intro sweeps away,
-         so the feed stays exactly at the top. */
+      clearTimeout(autoTimer);
+      clearTimeout(revealTimer);
+      intro.classList.add("intro-hide");
+      document.body.classList.add("intro-leaving");
+      /* Swallow the dismissing wheel / touch / key gesture while the stage
+         expands, so the feed opens at the top. */
       window.addEventListener("wheel", blockScroll, { passive: false });
       window.addEventListener("touchmove", blockScroll, { passive: false });
       window.addEventListener("keydown", blockScroll);
@@ -712,28 +714,47 @@
         stopBlockingScroll();
         pinTop();
         intro.classList.add("intro-gone");
-        document.body.classList.remove("intro-locked");
-      }, 950);
+        document.body.classList.remove("intro-locked", "intro-leaving");
+        document.body.classList.add("intro-reveal");
+        setBackgroundInert(false);
+        var main = document.getElementById("main");
+        if (main) main.focus({ preventScroll: true });
+        clearTimeout(revealTimer);
+        revealTimer = setTimeout(function () {
+          document.body.classList.remove("intro-reveal");
+        }, 900);
+      }, 1000);
+    }
+    function autoDismiss() {
+      if (document.hidden) {
+        autoTimer = setTimeout(autoDismiss, 1500);
+        return;
+      }
+      dismissIntro();
     }
     function showIntro() {
       if (reduced) return;
       introDone = false;
       clearTimeout(safetyTimer);
+      clearTimeout(autoTimer);
+      clearTimeout(revealTimer);
       clearTimeout(hideTimer);
       stopBlockingScroll();
-      intro.classList.remove("intro-hide", "intro-gone");
-      intro.classList.remove("intro-ready");
+      intro.classList.remove("intro-hide", "intro-gone", "intro-ready");
+      document.body.classList.remove("intro-leaving", "intro-reveal");
       document.body.classList.add("intro-locked");
       setBackgroundInert(true);
       pinTop();
       window.addEventListener("scroll", keepAtTop, { passive: true });
       safetyTimer = setTimeout(dismissIntro, 20000);
+      autoTimer = setTimeout(autoDismiss, 2800);
       void intro.offsetWidth;
       intro.classList.add("intro-ready");
       intro.focus({ preventScroll: true });
     }
     if (reduced) {
       intro.remove();
+      document.body.classList.remove("intro-locked", "intro-leaving", "intro-reveal");
     } else {
       if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       showIntro();

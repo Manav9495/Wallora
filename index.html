@@ -39,7 +39,7 @@
   <title>Wallora — Your wall, your story</title>
 </head>
 
-<body>
+<body class="intro-locked">
   <div class="prism-bg" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <noscript>
@@ -51,110 +51,25 @@
       body.intro-locked {
         overflow: auto !important
       }
+
+      body.intro-locked .prism-bg {
+        clip-path: none !important
+      }
+
+      body.intro-locked .skip-link,
+      body.intro-locked .site-header,
+      body.intro-locked .home-page,
+      body.intro-locked .site-footer {
+        opacity: 1 !important;
+        visibility: visible !important
+      }
     </style>
     <p class="noscript-note">Wallora needs JavaScript to render the gallery. <a
         href="index.html?category=abstract">Browse by category</a>.</p>
   </noscript>
   <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to Wallora" tabindex="-1">
-    <div class="intro-columns">
-      <div class="intro-track">
-        <img src="assets/thumbs/space/nebula-drift-480.jpg"
-          srcset="assets/thumbs/space/nebula-drift-480.jpg 480w, assets/thumbs/space/nebula-drift-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/amoled/snow-moon-480.jpg"
-          srcset="assets/thumbs/amoled/snow-moon-480.jpg 480w, assets/thumbs/amoled/snow-moon-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/cyberpunk/neon-grid-480.jpg"
-          srcset="assets/thumbs/cyberpunk/neon-grid-480.jpg 480w, assets/thumbs/cyberpunk/neon-grid-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/silhouette/fox-sunset-480.jpg"
-          srcset="assets/thumbs/silhouette/fox-sunset-480.jpg 480w, assets/thumbs/silhouette/fox-sunset-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/gradient/aurora-mesh-480.jpg"
-          srcset="assets/thumbs/gradient/aurora-mesh-480.jpg 480w, assets/thumbs/gradient/aurora-mesh-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/space/nebula-drift-480.jpg"
-          srcset="assets/thumbs/space/nebula-drift-480.jpg 480w, assets/thumbs/space/nebula-drift-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/amoled/snow-moon-480.jpg"
-          srcset="assets/thumbs/amoled/snow-moon-480.jpg 480w, assets/thumbs/amoled/snow-moon-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/cyberpunk/neon-grid-480.jpg"
-          srcset="assets/thumbs/cyberpunk/neon-grid-480.jpg 480w, assets/thumbs/cyberpunk/neon-grid-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/silhouette/fox-sunset-480.jpg"
-          srcset="assets/thumbs/silhouette/fox-sunset-480.jpg 480w, assets/thumbs/silhouette/fox-sunset-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/gradient/aurora-mesh-480.jpg"
-          srcset="assets/thumbs/gradient/aurora-mesh-480.jpg 480w, assets/thumbs/gradient/aurora-mesh-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-      </div>
-      <div class="intro-track reverse">
-        <img src="assets/thumbs/cyberpunk/megacity-night-480.jpg"
-          srcset="assets/thumbs/cyberpunk/megacity-night-480.jpg 480w, assets/thumbs/cyberpunk/megacity-night-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/abstract/mountain-blue-480.jpg"
-          srcset="assets/thumbs/abstract/mountain-blue-480.jpg 480w, assets/thumbs/abstract/mountain-blue-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/nature/water-lily-480.jpg"
-          srcset="assets/thumbs/nature/water-lily-480.jpg 480w, assets/thumbs/nature/water-lily-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/artwork/shivaji-480.jpg"
-          srcset="assets/thumbs/artwork/shivaji-480.jpg 480w, assets/thumbs/artwork/shivaji-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/gradient/prism-waves-480.jpg"
-          srcset="assets/thumbs/gradient/prism-waves-480.jpg 480w, assets/thumbs/gradient/prism-waves-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/cyberpunk/megacity-night-480.jpg"
-          srcset="assets/thumbs/cyberpunk/megacity-night-480.jpg 480w, assets/thumbs/cyberpunk/megacity-night-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/abstract/mountain-blue-480.jpg"
-          srcset="assets/thumbs/abstract/mountain-blue-480.jpg 480w, assets/thumbs/abstract/mountain-blue-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/nature/water-lily-480.jpg"
-          srcset="assets/thumbs/nature/water-lily-480.jpg 480w, assets/thumbs/nature/water-lily-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/artwork/shivaji-480.jpg"
-          srcset="assets/thumbs/artwork/shivaji-480.jpg 480w, assets/thumbs/artwork/shivaji-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/gradient/prism-waves-480.jpg"
-          srcset="assets/thumbs/gradient/prism-waves-480.jpg 480w, assets/thumbs/gradient/prism-waves-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-      </div>
-      <div class="intro-track">
-        <img src="assets/thumbs/games/red-dead-2-480.jpg"
-          srcset="assets/thumbs/games/red-dead-2-480.jpg 480w, assets/thumbs/games/red-dead-2-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/nature/mt-everest-480.jpg"
-          srcset="assets/thumbs/nature/mt-everest-480.jpg 480w, assets/thumbs/nature/mt-everest-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/abstract/liquified-480.jpg"
-          srcset="assets/thumbs/abstract/liquified-480.jpg 480w, assets/thumbs/abstract/liquified-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/nature/wasatch-mountain-480.jpg"
-          srcset="assets/thumbs/nature/wasatch-mountain-480.jpg 480w, assets/thumbs/nature/wasatch-mountain-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/nature/autumn-leaf-480.jpg"
-          srcset="assets/thumbs/nature/autumn-leaf-480.jpg 480w, assets/thumbs/nature/autumn-leaf-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/games/red-dead-2-480.jpg"
-          srcset="assets/thumbs/games/red-dead-2-480.jpg 480w, assets/thumbs/games/red-dead-2-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/nature/mt-everest-480.jpg"
-          srcset="assets/thumbs/nature/mt-everest-480.jpg 480w, assets/thumbs/nature/mt-everest-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/abstract/liquified-480.jpg"
-          srcset="assets/thumbs/abstract/liquified-480.jpg 480w, assets/thumbs/abstract/liquified-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/nature/wasatch-mountain-480.jpg"
-          srcset="assets/thumbs/nature/wasatch-mountain-480.jpg 480w, assets/thumbs/nature/wasatch-mountain-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-        <img src="assets/thumbs/nature/autumn-leaf-480.jpg"
-          srcset="assets/thumbs/nature/autumn-leaf-480.jpg 480w, assets/thumbs/nature/autumn-leaf-960.jpg 960w"
-          sizes="(max-width: 700px) 40vw, 480px" loading="lazy" decoding="async" alt="">
-      </div>
-    </div>
-    <div class="intro-shade"></div>
+    <div class="intro-frame" aria-hidden="true"></div>
+    <div class="intro-shade" aria-hidden="true"></div>
     <div class="intro-center">
       <p class="intro-kicker">The wallpaper collection</p>
       <p class="intro-title">Wallora</p>
@@ -173,7 +88,7 @@
     <div class="intro-meta" aria-hidden="true">
       <span class="intro-meta-side"><span data-count="wallpapers">91</span> wallpapers <span
           class="intro-meta-dot">·</span> <span data-count="categories">12</span> categories</span>
-      <span class="intro-hint"><span>Scroll to explore</span><span class="intro-hint-track"></span></span>
+      <span class="intro-hint"><span>Scroll or click to enter</span><span class="intro-hint-track"></span></span>
       <span class="intro-meta-side intro-meta-right">Curated by Manav Tyagi</span>
     </div>
   </div>

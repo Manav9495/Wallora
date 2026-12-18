@@ -328,7 +328,7 @@
   }
 
   function isPaused() {
-    return document.hidden || !visible || document.body.classList.contains("intro-locked");
+    return document.hidden || !visible;
   }
 
   function frame(now) {
