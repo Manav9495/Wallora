@@ -112,11 +112,14 @@
   var authGate = null;
   var GATE_KEY = "wallora-gate-at";
   var GATE_EVERY = 12 * 60 * 1000;
+  var gateMemoryAt = 0;
   function gateShownAt() {
-    try { return Number(sessionStorage.getItem(GATE_KEY)) || 0; } catch (e) { return 0; }
+    try { var stored = Number(sessionStorage.getItem(GATE_KEY)) || 0; if (stored) return stored; } catch (e) { /* ignore */ }
+    return gateMemoryAt;
   }
   function markGate() {
-    try { sessionStorage.setItem(GATE_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+    gateMemoryAt = Date.now();
+    try { sessionStorage.setItem(GATE_KEY, String(gateMemoryAt)); } catch (e) { /* ignore */ }
   }
   function openAuthGate(reason) {
     if (session) return;
@@ -148,7 +151,7 @@
       "</div>";
     var guestBtn = authGate.querySelector("#auth-gate-guest");
     if (guestBtn) guestBtn.addEventListener("click", function () { authGate.close(); });
-    if (reason === "timed") markGate();
+    markGate();
     if (typeof authGate.showModal === "function") authGate.showModal();
     else authGate.setAttribute("open", "");
     var first = authGate.querySelector(".btn");
@@ -166,7 +169,10 @@
   function maybeTimedGate() {
     if (session || IS_AUTH_PAGE || document.hidden) return;
     if (document.querySelector("dialog[open]")) return;
-    if (Date.now() - gateShownAt() < GATE_EVERY) return;
+    if (document.body.classList.contains("intro-locked")) return;
+    var shownAt = gateShownAt();
+    if (!shownAt) { markGate(); return; }
+    if (Date.now() - shownAt < GATE_EVERY) return;
     openAuthGate("timed");
   }
   setTimeout(maybeTimedGate, 8000);
@@ -278,18 +284,33 @@
     if (!item) return;
     var img = byId("lb-img");
     var source = byId("lb-source");
+    var thumbs = hasThumbs(item);
+    var sizes = "(max-width: 900px) 92vw, 60vw";
     if (source) {
-      if (hasThumbs(item)) {
-        source.srcset = thumbUrl(item, 960, "avif") + " 960w";
-        source.sizes = "(max-width: 900px) 92vw, 60vw";
+      if (thumbs) {
+        source.srcset = thumbUrl(item, 480, "avif") + " 480w, " + thumbUrl(item, 960, "avif") + " 960w";
+        source.sizes = sizes;
         source.parentNode.querySelectorAll("source").forEach(function (s) { if (s !== source) s.remove(); });
-      } else source.removeAttribute("srcset");
+      } else {
+        source.removeAttribute("srcset");
+        source.removeAttribute("sizes");
+      }
     }
     if (img) {
-      img.src = item.src;
       img.alt = item.title + " wallpaper";
       var m = metaOf(item);
       if (m) { img.width = m.w; img.height = m.h; }
+      else { img.removeAttribute("width"); img.removeAttribute("height"); }
+      if (thumbs) {
+        /* AVIF stays for capable browsers; JPEG fallback never pulls multi-MB originals. */
+        img.src = thumbUrl(item, 960, "jpg");
+        img.srcset = thumbUrl(item, 480, "jpg") + " 480w, " + thumbUrl(item, 960, "jpg") + " 960w";
+        img.sizes = sizes;
+      } else {
+        img.removeAttribute("srcset");
+        img.removeAttribute("sizes");
+        img.src = item.src;
+      }
     }
     var title = byId("lb-title");
     if (title) title.textContent = item.title;
@@ -586,6 +607,7 @@
     var searchInput = byId("gallery-search");
     if (searchInput) searchInput.addEventListener("input", debounce(function () {
       applyFilter(searchInput.value);
+      updateHero();
       syncFeedUrl();
     }, 160));
     var orientationSel = byId("filter-orientation");
@@ -609,6 +631,8 @@
       galleryState = { category: "", query: "", orientation: "", sort: "featured" };
       if (orientationSel) orientationSel.value = "";
       if (sortSel) sortSel.value = "featured";
+      var headerInput = headerSearch && headerSearch.querySelector("input");
+      if (headerInput) headerInput.value = "";
       applyFilter();
       updateHero();
       syncFeedUrl();

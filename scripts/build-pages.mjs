@@ -32,6 +32,10 @@ function page(w) {
   const m = meta[w.id] || { w: 1080, h: 1920 };
   const url = `${SITE}/wallpapers/${w.id}.html`;
   const imageUrl = `${SITE}/${w.src}`;
+  /* Social cards use the 960px JPEG thumb (well under platform size limits) instead of the multi-MB original. */
+  const ogImage = `${SITE}/${thumb(w, 960, "jpg")}`;
+  const ogW = m.w >= m.h ? 960 : Math.round((960 * m.w) / m.h);
+  const ogH = m.w >= m.h ? Math.round((960 * m.h) / m.w) : 960;
   const related = wallpapers.filter((x) => x.category === w.category && x.id !== w.id).slice(0, 4);
   const description = `${w.title} wallpaper in the ${cat.label} category \u2014 ${m.w} \u00d7 ${m.h}. Preview it free and download the full-resolution image on Wallora.`;
   const jsonLd = {
@@ -73,10 +77,14 @@ function page(w) {
   <meta property="og:title" content="${esc(w.title)} Wallpaper \u2014 ${esc(cat.label)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${url}">
-  <meta property="og:image" content="${imageUrl}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:width" content="${ogW}">
+  <meta property="og:image:height" content="${ogH}">
+  <meta property="og:image:alt" content="${esc(w.title)} wallpaper">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(w.title)} Wallpaper \u2014 ${esc(cat.label)}">
-  <meta name="twitter:image" content="${imageUrl}">
+  <meta name="twitter:image" content="${ogImage}">
+  <meta name="twitter:image:alt" content="${esc(w.title)} wallpaper">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
@@ -113,7 +121,7 @@ function page(w) {
     <div class="wp-layout">
       <div class="wp-media">
         <picture>
-          <source type="image/avif" srcset="${thumb(w, 960, "avif")} 960w" sizes="(max-width: 900px) 92vw, 60vw">
+          <source type="image/avif" srcset="${thumb(w, 480, "avif")} 480w, ${thumb(w, 960, "avif")} 960w" sizes="(max-width: 900px) 92vw, 60vw">
           <img src="${thumb(w, 960, "jpg")}" srcset="${thumb(w, 480, "jpg")} 480w, ${thumb(w, 960, "jpg")} 960w" sizes="(max-width: 900px) 92vw, 60vw" width="${m.w}" height="${m.h}" alt="${esc(w.title)} wallpaper" fetchpriority="high" decoding="async">
         </picture>
       </div>
@@ -146,7 +154,7 @@ function page(w) {
     ${related.length ? `<section class="wp-related" aria-labelledby="related-heading">
       <h2 id="related-heading">More ${esc(cat.label)} wallpapers</h2>
       <div class="wp-related-grid">
-        ${related.map((r) => `<a href="wallpapers/${r.id}.html"><img src="${thumb(r, 480, "jpg")}" alt="${esc(r.title)} wallpaper" loading="lazy" decoding="async"${meta[r.id] ? ` width="${meta[r.id].w}" height="${meta[r.id].h}"` : ""}><span>${esc(r.title)}</span></a>`).join("\n        ")}
+        ${related.map((r) => `<a href="wallpapers/${r.id}.html"><picture><source type="image/avif" srcset="${thumb(r, 480, "avif")} 480w, ${thumb(r, 960, "avif")} 960w" sizes="(max-width: 900px) 45vw, 260px"><img src="${thumb(r, 480, "jpg")}" srcset="${thumb(r, 480, "jpg")} 480w, ${thumb(r, 960, "jpg")} 960w" sizes="(max-width: 900px) 45vw, 260px" alt="${esc(r.title)} wallpaper" loading="lazy" decoding="async"${meta[r.id] ? ` width="${meta[r.id].w}" height="${meta[r.id].h}"` : ""}></picture><span>${esc(r.title)}</span></a>`).join("\n        ")}
       </div>
     </section>` : ""}
   </main>

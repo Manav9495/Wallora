@@ -51,6 +51,8 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
+/* Author display rules (buttons, links, pictures) must never reveal hidden elements. */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scrollbar-gutter: stable; background: var(--prism-base); }
 body {
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -209,8 +211,10 @@ h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -0.025em; font-wei
   background: rgba(255, 255, 255, 0.88); color: #111; font-size: 0.66rem; font-weight: 800;
   text-transform: uppercase; letter-spacing: 0.09em; padding: 0.42rem 0.75rem; border-radius: 999px;
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .pin-save {
+  flex: none;
   background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; font-size: 0.86rem;
   padding: 0.56rem 1.1rem; border-radius: 999px; box-shadow: 0 12px 24px -10px rgba(230, 0, 35, 0.65);
   transition: background 0.2s ease, transform 0.2s ease;
@@ -824,7 +828,6 @@ h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -0.025em; font-wei
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 1.7rem; margin-bottom: 2rem; }
 .panel form { display: grid; gap: 1.05rem; margin-top: 1.1rem; }
 #upload-preview { border-radius: var(--radius); max-height: 320px; width: auto; margin-top: 0.6rem; }
-#upload-preview[hidden] { display: none; }
 
 /* ---------- Intro: infinite-scroll wallpaper screen (home only) ---------- */
 body.intro-locked { overflow: hidden; }
@@ -1057,6 +1060,14 @@ body.intro-locked { overflow: hidden; }
 }
 @media (max-width: 440px) {
   .pin-author { display: none; }
+  .pin-top { top: 0.45rem; left: 0.45rem; right: 0.45rem; gap: 0.35rem; }
+  .pin-cat { font-size: 0.58rem; letter-spacing: 0.05em; padding: 0.32rem 0.5rem; }
+  .pin-save { font-size: 0.76rem; padding: 0.42rem 0.7rem; }
+}
+@media (max-width: 360px) {
+  .pin-top { top: 0.4rem; left: 0.4rem; right: 0.4rem; gap: 0.2rem; }
+  .pin-cat { font-size: 0.5rem; letter-spacing: 0.02em; padding: 0.28rem 0.34rem; }
+  .pin-save { font-size: 0.7rem; padding: 0.36rem 0.46rem; }
 }
 @media (max-width: 400px) { .masonry { columns: 140px; } }
 
@@ -1116,7 +1127,6 @@ body.intro-locked { overflow: hidden; }
   font-weight: 650; margin-left: 1.1rem; cursor: pointer; font-size: inherit; padding: 0;
 }
 .footer-install:hover, .footer-logout:hover { color: var(--text); text-decoration: underline; }
-.footer-install[hidden], .footer-logout[hidden] { display: none; }
 
 /* Wallpaper detail pages */
 .wp-page { max-width: 1180px; margin: 0 auto; padding-top: 1.6rem; }
@@ -1145,6 +1155,7 @@ body.intro-locked { overflow: hidden; }
 .wp-related h2 { margin-bottom: 1rem; }
 .wp-related-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 .wp-related-grid a { display: block; border-radius: 18px; overflow: hidden; background: var(--bg-soft); }
+.wp-related-grid picture { display: block; }
 .wp-related-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 0.4s ease; }
 .wp-related-grid a:hover img { transform: scale(1.04); }
 .wp-related-grid span { display: block; padding: 0.55rem 0.2rem 0; font-size: 0.82rem; font-weight: 650; color: var(--text); }
