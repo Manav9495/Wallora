@@ -2,6 +2,8 @@
 
 **Your wall, your story.** Wallora is a hand-curated wallpaper gallery for phones and desktops — browse by category, preview in full screen, and download in one click.
 
+> **Skills:** managed from the central book `manavportfoliio.in-rull-book` — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply`.
+
 ## Features
 
 - **12 categories, 91 wallpapers** — Abstract, AMOLED, Artwork, Cars, Cyberpunk, Games, Gradient, Minimal, Nature, Shows, Silhouette, Space
