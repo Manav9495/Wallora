@@ -90,8 +90,7 @@ It then appears in the feed, category gallery, search, filters, counts, chips, s
 ## Project skills
 
 Reusable skills and their updates are kept in the root-level `skills/` folder
-(one folder per skill, each with a `SKILL.md` and optional `references/`). Do not
-keep skills in `.opencode/skills` — that folder is not used in this project.
+(one folder per skill, each with a `SKILL.md` and optional `references/`).
 
 ```
 skills/
