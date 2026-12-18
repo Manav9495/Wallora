@@ -50,6 +50,7 @@ Opening `index.html` directly via `file://` works for browsing too (the service 
 │   ├── light-tunnel.js   # Shared LightTunnel WebGL background (all pages)
 │   ├── auth.js           # Demo sign-up / login / reset validation
 │   └── dashboard.js      # Uploads, edit/delete, storage meter, likes
+├── skills/               # Project skills (prism, light-tunnel) synced to the main rule book
 ├── wallpapers/           # Generated SEO page per wallpaper
 ├── scripts/
 │   ├── build-thumbnails.mjs  # 480/960 px JPG + AVIF thumbnails
@@ -85,6 +86,22 @@ node scripts/validate-catalogue.mjs
 ```
 
 It then appears in the feed, category gallery, search, filters, counts, chips, sitemap and its own wallpaper page.
+
+## Project skills
+
+Reusable skills and their updates are kept in the root-level `skills/` folder
+(one folder per skill, each with a `SKILL.md` and optional `references/`). Do not
+keep skills in `.opencode/skills` — that folder is not used in this project.
+
+```
+skills/
+├── prism/          # Archived Prism WebGL backdrop (not loaded by the live site)
+└── light-tunnel/   # LightTunnel backdrop: vanilla port, upstream React Bits source, props
+```
+
+New skills or updates go into `skills/` first. From there they are later synced
+to the main rule book, [`manavportfoliio.in-rull-book`](https://github.com/Manav9495/manavportfoliio.in-rull-book),
+and reused across the other project folders.
 
 ## Deploying
 

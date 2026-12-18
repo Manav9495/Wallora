@@ -23,7 +23,7 @@
 - **Dark theme everywhere:** the site is dark-only — no light theme, no theme
   toggle, no `wallora-theme` preference or `data-theme` switching.
 - **Full-site background & glass:** every page mounts the common animated LightTunnel WebGL backdrop (`js/light-tunnel.js` + `.tunnel-bg`, CSS fallback gradient when WebGL is unavailable) and uses the Liquid Glass surface tokens in `css/main.css`. Keep page/body backgrounds transparent so LightTunnel stays visible behind the glass, and keep `<div class="tunnel-bg">` as the first `<body>` child — including in `scripts/build-pages.mjs` before regenerating wallpaper pages.
-- **Skills:** the archived Prism backdrop lives in `.opencode/skills/prism/` (not loaded by live pages), and LightTunnel lives in `.opencode/skills/light-tunnel/` (JS/CSS source, props and `npx shadcn@latest add @react-bits/LightTunnel-JS-CSS`). Keep `js/light-tunnel.js` in sync with the skill reference.
+- **Skills:** project skills live in the root-level `skills/` folder only — never in `.opencode/skills`. The archived Prism backdrop is in `skills/prism/` (not loaded by live pages), and LightTunnel is in `skills/light-tunnel/` (JS/CSS source, props and `npx shadcn@latest add @react-bits/LightTunnel-JS-CSS`). Keep `js/light-tunnel.js` in sync with `skills/light-tunnel/references/light-tunnel.js`. New skills or updates are added to `skills/` first and later synced to the main rule book (`manavportfoliio.in-rull-book`).
 - Stack: static HTML/CSS/JS, catalogue in `js/data.js`, images in
   `assets/wallpapers/<category>/<slug>.jpg`. Keep paths relative for the PWA.
 - After CSS/JS changes, bump the cache name in `service-worker.js`.
