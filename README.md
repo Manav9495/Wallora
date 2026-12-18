@@ -2,7 +2,7 @@
 
 **Your wall, your story.** Wallora is a hand-curated wallpaper gallery for phones and desktops — browse by category, preview in full screen, and download in one click.
 
-> **Skills:** managed from the central book `manavportfoliio.in-rull-book` — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply`.
+> **Skills:** managed from the central book `Manav-Design-Rull-Book` — the source of truth for every skill. Don't edit `skills/` here; update the book and run `node scripts/sync-skills.mjs --apply`.
 
 ## Features
 
@@ -101,7 +101,7 @@ skills/
 ```
 
 New skills or updates go into `skills/` first. From there they are later synced
-to the main rule book, [`manavportfoliio.in-rull-book`](https://github.com/Manav9495/manavportfoliio.in-rull-book),
+to the main rule book, [`Manav-Design-Rull-Book`](https://github.com/Manav9495/Manav-Design-Rull-Book),
 and reused across the other project folders.
 
 ## Deploying
