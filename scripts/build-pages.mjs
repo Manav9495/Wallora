@@ -96,7 +96,7 @@ function page(w) {
   <script>window.WALLORA_PAGE_PATH = "wallpapers/${w.id}.html";</script>
 </head>
 <body>
-  <div class="prism-bg" aria-hidden="true"></div>
+  <div class="tunnel-bg" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
@@ -164,7 +164,7 @@ function page(w) {
   <script src="js/image-meta.js"></script>
   <script src="js/store.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/prism.js"></script>
+  <script src="js/light-tunnel.js"></script>
 </body>
 </html>
 `;

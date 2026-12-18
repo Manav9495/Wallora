@@ -662,7 +662,7 @@
     });
   }
 
-  /* ----- intro screen: Prism stage that recedes into the backdrop, then the feed opens ----- */
+  /* ----- intro screen: LightTunnel stage that recedes into the backdrop, then the feed opens ----- */
   var intro = byId("intro");
   if (intro) {
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

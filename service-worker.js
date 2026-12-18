@@ -1,5 +1,5 @@
 /* Wallora service worker — relative paths only, works on any host/path. */
-const CACHE_NAME = "wallora-v40";
+const CACHE_NAME = "wallora-v41";
 const IMAGE_CACHE = "wallora-images-v1";
 const FONT_CACHE = "wallora-fonts-v1";
 const IMAGE_LIMIT = 90;
@@ -17,7 +17,7 @@ const CORE_ASSETS = [
   "js/image-meta.js",
   "js/store.js",
   "js/main.js",
-  "js/prism.js",
+  "js/light-tunnel.js",
   "js/auth.js",
   "js/dashboard.js",
   "manifest.json",

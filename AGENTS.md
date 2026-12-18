@@ -5,7 +5,7 @@
 - **Dashboard is gated:** there is NO guest dashboard. The dashboard is only
   reachable after login or sign-up. Direct visits to `dashboard.html` without a
   session must redirect to `login.html?redirect=dashboard.html`.
-- **Landing flow:** the website opens on a live **Prism intro stage** — the Prism fills a framed glass stage, then expands/recedes into the full-page backdrop and the **All Wallpapers** screen (`index.html`) opens (auto after a short beat, or instantly on scroll/click/key). No hero/categories sections in between. The intro must reappear on every refresh. There is no "Home" nav item (the brand logo links home); guest nav is Explore + About only (Dashboard appears after login). Explore points to `index.html`, and `index.html` is the **only feed page**: category chips, search, orientation filter and sorting all work in place and keep `?category=` / `?search=` in the URL for sharing. Do not add a separate gallery page.
+- **Landing flow:** the website opens on a live **LightTunnel intro stage** — LightTunnel fills a framed glass stage, then expands/recedes into the full-page backdrop and the **All Wallpapers** screen (`index.html`) opens (auto after a short beat, or instantly on scroll/click/key). No hero/categories sections in between. The intro must reappear on every refresh. There is no "Home" nav item (the brand logo links home); guest nav is Explore + About only (Dashboard appears after login). Explore points to `index.html`, and `index.html` is the **only feed page**: category chips, search, orientation filter and sorting all work in place and keep `?category=` / `?search=` in the URL for sharing. Do not add a separate gallery page.
 - **Wallpaper behaviour:** clicking a wallpaper always opens the pin popup
   (lightbox/details). Browsing and previewing are free for guests.
 - **No new pages for updates:** never create a new page for updates, redesigns,
@@ -22,7 +22,8 @@
   `wallora-session`) — no server. Don't claim otherwise in UI copy.
 - **Dark theme everywhere:** the site is dark-only — no light theme, no theme
   toggle, no `wallora-theme` preference or `data-theme` switching.
-- **Full-site background & glass:** every page mounts the common animated Prism WebGL backdrop (`js/prism.js` + `.prism-bg`, CSS fallback gradient when WebGL is unavailable) and uses the Liquid Glass surface tokens in `css/main.css`. Keep page/body backgrounds transparent so Prism stays visible behind the glass, and keep `<div class="prism-bg">` as the first `<body>` child — including in `scripts/build-pages.mjs` before regenerating wallpaper pages.
+- **Full-site background & glass:** every page mounts the common animated LightTunnel WebGL backdrop (`js/light-tunnel.js` + `.tunnel-bg`, CSS fallback gradient when WebGL is unavailable) and uses the Liquid Glass surface tokens in `css/main.css`. Keep page/body backgrounds transparent so LightTunnel stays visible behind the glass, and keep `<div class="tunnel-bg">` as the first `<body>` child — including in `scripts/build-pages.mjs` before regenerating wallpaper pages.
+- **Skills:** the archived Prism backdrop lives in `.opencode/skills/prism/` (not loaded by live pages), and LightTunnel lives in `.opencode/skills/light-tunnel/` (JS/CSS source, props and `npx shadcn@latest add @react-bits/LightTunnel-JS-CSS`). Keep `js/light-tunnel.js` in sync with the skill reference.
 - Stack: static HTML/CSS/JS, catalogue in `js/data.js`, images in
   `assets/wallpapers/<category>/<slug>.jpg`. Keep paths relative for the PWA.
 - After CSS/JS changes, bump the cache name in `service-worker.js`.

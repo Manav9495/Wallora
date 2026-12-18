@@ -1,0 +1,59 @@
+/* Wallora — LightTunnel mount, veil, fallback and intro-stage clip reveal.
+   Pair with references/light-tunnel.js (vanilla port) or the upstream
+   LightTunnel.jsx. Keep html/body backgrounds transparent so the fixed canvas
+   shows through the glass surfaces. */
+
+:root {
+  --tunnel-base:
+    radial-gradient(110% 80% at 50% -10%, rgba(255, 51, 85, 0.12), transparent 62%),
+    radial-gradient(90% 70% at 92% 100%, rgba(255, 138, 61, 0.1), transparent 64%),
+    #07070d;
+  --tunnel-veil:
+    linear-gradient(rgba(7, 7, 13, 0.22), rgba(7, 7, 13, 0.22)),
+    radial-gradient(ellipse 78% 68% at 50% 44%, transparent 30%, rgba(7, 7, 13, 0.22) 70%, rgba(7, 7, 13, 0.66) 100%),
+    linear-gradient(180deg, rgba(7, 7, 13, 0.52) 0%, transparent 20%, transparent 72%, rgba(7, 7, 13, 0.72) 100%);
+  --intro-inset-x: clamp(1rem, 6vw, 5rem);
+  --intro-inset-y: clamp(1.25rem, 6vh, 4.5rem);
+  --intro-radius: clamp(20px, 2.4vw, 34px);
+}
+
+html { background: var(--tunnel-base); }
+body { background: transparent; }
+
+.tunnel-bg {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: var(--tunnel-base);
+  contain: layout style paint;
+}
+.tunnel-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  opacity: 0.9; transition: opacity 0.8s ease;
+}
+.tunnel-bg::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--tunnel-veil);
+}
+.tunnel-bg.tunnel-fallback .tunnel-canvas { display: none; }
+
+/* Optional framed intro stage: while the intro is up the backdrop is clipped to
+   a rounded glass stage, then expands to inset(0 round 0) without resizing the
+   WebGL canvas. */
+body.intro-locked .tunnel-bg {
+  clip-path: inset(var(--intro-inset-y) var(--intro-inset-x) round var(--intro-radius));
+  transition: clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+}
+body.intro-leaving .tunnel-bg { clip-path: inset(0 round 0); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .tunnel-canvas { opacity: 0.35; }
+}
+@media (prefers-contrast: more) {
+  .tunnel-canvas { opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.intro-locked .tunnel-bg { clip-path: none; transition: none; }
+  .tunnel-canvas { transition: none; }
+}
+@media (max-width: 720px) {
+  .tunnel-canvas { opacity: 0.8; }
+}

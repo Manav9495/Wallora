@@ -43,11 +43,11 @@
   --intro-inset-x: clamp(1rem, 6vw, 5rem);
   --intro-inset-y: clamp(1.25rem, 6vh, 4.5rem);
   --intro-radius: clamp(20px, 2.4vw, 34px);
-  --prism-base:
+  --tunnel-base:
     radial-gradient(110% 80% at 50% -10%, rgba(255, 51, 85, 0.12), transparent 62%),
     radial-gradient(90% 70% at 92% 100%, rgba(255, 138, 61, 0.1), transparent 64%),
     #07070d;
-  --prism-veil:
+  --tunnel-veil:
     linear-gradient(rgba(7, 7, 13, 0.22), rgba(7, 7, 13, 0.22)),
     radial-gradient(ellipse 78% 68% at 50% 44%, transparent 30%, rgba(7, 7, 13, 0.22) 70%, rgba(7, 7, 13, 0.66) 100%),
     linear-gradient(180deg, rgba(7, 7, 13, 0.52) 0%, transparent 20%, transparent 72%, rgba(7, 7, 13, 0.72) 100%);
@@ -56,7 +56,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 /* Author display rules (buttons, links, pictures) must never reveal hidden elements. */
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scrollbar-gutter: stable; background: var(--prism-base); }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; background: var(--tunnel-base); }
 body {
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background: transparent;
@@ -832,20 +832,20 @@ h2 { font-size: clamp(1.3rem, 2.6vw, 1.7rem); letter-spacing: -0.025em; font-wei
 .panel form { display: grid; gap: 1.05rem; margin-top: 1.1rem; }
 #upload-preview { border-radius: var(--radius); max-height: 320px; width: auto; margin-top: 0.6rem; }
 
-/* ---------- Intro: live Prism stage that recedes into the page backdrop ---------- */
+/* ---------- Intro: live LightTunnel stage that recedes into the page backdrop ---------- */
 body.intro-locked { overflow: hidden; }
 body.intro-locked .skip-link,
 body.intro-locked .site-header,
 body.intro-locked .home-page,
 body.intro-locked .site-footer { opacity: 0; visibility: hidden; }
-/* The Prism is clipped to a glass stage while the intro is up, then expands to
+/* LightTunnel is clipped to a glass stage while the intro is up, then expands to
    become the full-page backdrop. Clipping (not resizing) keeps the WebGL
    canvas at one resolution through the whole transition. */
-body.intro-locked .prism-bg {
+body.intro-locked .tunnel-bg {
   clip-path: inset(var(--intro-inset-y) var(--intro-inset-x) round var(--intro-radius));
   transition: clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1);
 }
-body.intro-leaving .prism-bg { clip-path: inset(0 round 0); }
+body.intro-leaving .tunnel-bg { clip-path: inset(0 round 0); }
 body.intro-reveal .site-header,
 body.intro-reveal .home-page,
 body.intro-reveal .site-footer {
@@ -1026,7 +1026,7 @@ body.intro-reveal .site-footer { animation-delay: 0.12s; }
 @media (prefers-reduced-motion: reduce) {
   .intro { display: none; }
   body.intro-locked { overflow: auto; }
-  body.intro-locked .prism-bg { clip-path: none; transition: none; }
+  body.intro-locked .tunnel-bg { clip-path: none; transition: none; }
   body.intro-locked .skip-link,
   body.intro-locked .site-header,
   body.intro-locked .home-page,
@@ -1242,22 +1242,22 @@ body.intro-reveal .site-footer { animation-delay: 0.12s; }
 }
 
 /* ============================================================
-   Prism WebGL backdrop + Liquid Glass surfaces
+   LightTunnel WebGL backdrop + Liquid Glass surfaces
    ============================================================ */
-.prism-bg {
+.tunnel-bg {
   position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
-  background: var(--prism-base);
+  background: var(--tunnel-base);
   contain: layout style paint;
 }
-.prism-canvas {
+.tunnel-canvas {
   position: absolute; inset: 0; width: 100%; height: 100%; display: block;
   opacity: 0.9; transition: opacity 0.8s ease;
 }
-.prism-bg::after {
+.tunnel-bg::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: var(--prism-veil);
+  background: var(--tunnel-veil);
 }
-.prism-bg.prism-fallback .prism-canvas { display: none; }
+.tunnel-bg.tunnel-fallback .tunnel-canvas { display: none; }
 
 /* Shared glass fill + hairline + specular inset + depth */
 .site-header,
@@ -1283,7 +1283,7 @@ body.intro-reveal .site-footer { animation-delay: 0.12s; }
   box-shadow: var(--glass-shadow), var(--glass-inset);
 }
 
-/* Floating layers: blur reads the Prism light through the glass */
+/* Floating layers: blur reads the LightTunnel glow through the glass */
 .site-header,
 .lightbox,
 .auth-gate,
@@ -1565,7 +1565,7 @@ body.intro-reveal .site-footer { animation-delay: 0.12s; }
     --glass-tint-strong: rgba(8, 7, 16, 0.97);
     --glass-tint-soft: rgba(14, 13, 24, 0.88);
   }
-  .prism-canvas { opacity: 0.35; }
+  .tunnel-canvas { opacity: 0.35; }
 }
 @media (prefers-contrast: more) {
   :root {
@@ -1573,11 +1573,11 @@ body.intro-reveal .site-footer { animation-delay: 0.12s; }
     --glass-edge: rgba(255, 255, 255, 0.65);
     --text-soft: #d8d4e6;
   }
-  .prism-canvas { opacity: 0.5; }
+  .tunnel-canvas { opacity: 0.5; }
 }
 @media (prefers-reduced-motion: reduce) {
   .card, .card:hover { transition: none; transform: none; }
-  .prism-canvas { transition: none; }
+  .tunnel-canvas { transition: none; }
 }
 
 /* Mobile: keep the glass tint, trim blur work */
@@ -1591,7 +1591,7 @@ body.intro-reveal .site-footer { animation-delay: 0.12s; }
     -webkit-backdrop-filter: blur(16px) saturate(1.45);
     backdrop-filter: blur(16px) saturate(1.45);
   }
-  .prism-canvas { opacity: 0.8; }
+  .tunnel-canvas { opacity: 0.8; }
   .ab-stats { padding: 0.3rem 0.7rem; }
   .ab-stats > div { padding: 0.9rem 0.8rem; }
   .ab-stats > div:first-child { padding-left: 0.8rem; }
