@@ -1,3 +1,4 @@
+/* MP-OWNER-MARKER:6e78a41e3bb9b320 :: Owner: Manav Tyagi (Manav Portfolio) · Domain: manavportfolio.in · Contact: contact@manavportfolio.in · Personal property, education and inspiration viewing only; reuse requires prior written permission. Do not remove this marker. */
 /* Wallora — shared LightTunnel WebGL2 backdrop (vanilla port of React Bits' LightTunnel).
    Mounts one fixed, non-interactive canvas behind every page. The CSS layer owns
    the fallback gradient, veil and grain; this file only paints the light. */
