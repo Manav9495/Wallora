@@ -35,14 +35,14 @@ game art belongs to the respective studios and is shared for personal use only,
 and asks rights holders to request takedowns. Those images are
 `LICENSE-REVIEW-REQUIRED`: they are not licensed for redistribution or reuse.
 
-The root `LICENSE` (PolyForm Noncommercial 1.0.0) covers the code and Manav's
+The root `LICENSE` (ManavPortfolio Proprietary) covers the project and Manav's
 original design work only. It does not grant rights to the wallpapers.
 
 ## Needs manual ownership verification
 
 1. `skills/prism/`, `skills/light-tunnel/` - React Bits-derived; confirm how much is Manav's wrapper versus upstream code before relicensing.
 2. 83 of 91 wallpapers have no author or license record; film/TV/game art belongs to the studios; Manshika artwork permission is unconfirmed.
-3. The intended code license is contradictory: `LICENSE` is PolyForm, while `README.md` and `credits.html` said Apache 2.0 (corrected to PolyForm in this pass).
+3. The root license was PolyForm Noncommercial, while `README.md` and `credits.html` claimed Apache 2.0. By owner decision on 2026-12-21 the root is now ManavPortfolio Proprietary; the PolyForm text is kept at `LICENSES/POLYFORM-NONCOMMERCIAL-1.0.0.txt`.
 
 ## Manav Portfolio original work
 

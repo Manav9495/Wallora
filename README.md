@@ -127,7 +127,7 @@ The site is static: upload the folder to any static host. Before deploying, repl
 
 ## License
 
-PolyForm Noncommercial 1.0.0 for the code - see [LICENSE](LICENSE). Wallpaper images keep their creators' rights and are documented in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); see [credits.html](credits.html).
+ManavPortfolio Proprietary License for the project - see [LICENSE](LICENSE). Wallpaper images keep their creators' rights and are documented in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md); see [credits.html](credits.html).
 
 ## Author
 
@@ -136,7 +136,7 @@ Made by [Manav Tyagi](https://manavportfolio.in/) Â· contact@manavportfolio.in Â
 ## Licences
 
 This repository is **mixed-license and source-available** - it is not open source.
-The root [`LICENSE`](LICENSE) is the primary project licence (PolyForm Noncommercial 1.0.0); other Manav
+The root [`LICENSE`](LICENSE) is the primary project licence (ManavPortfolio Proprietary); other Manav
 Portfolio licences apply only to the content types described below, and
 third-party material always keeps its original licence.
 
