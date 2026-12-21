@@ -1,5 +1,22 @@
 # Wallora — project rules (always remember)
 
+## MANDATORY FIRST RULE: License & IP compliance (MDB-IP-001)
+
+Apply this before any other instruction, even when the request does not mention licensing.
+
+Before importing or reusing any skill, library, asset, font, image, prompt or other external resource:
+
+1. Identify its creator, source URL and license.
+2. Import and preserve the license text, copyright notice and attribution.
+3. Record commercial-use, modification and redistribution restrictions.
+4. Never replace a third-party license with a Manav Portfolio license.
+5. If the license is unclear, mark it `LICENSE-REVIEW-REQUIRED` and stop until it is resolved.
+
+Never assume publicly accessible content is free to use.
+
+- Full rule: `AGENTS.md` in https://github.com/Manav9495/MP-Design-Rull-Book
+- This project's registry: `THIRD-PARTY-NOTICES.md`, `LICENSE` and `NOTICE.md`.
+
 - **Brand:** Wallora. Never reintroduce PixelCanvas / pixalCanvas / WallScape naming.
 - **Dashboard links hidden for guests:** no Dashboard entry point (header nav, footer, home buttons) is shown to guests at all — it only appears after login/sign-up.
 - **Dashboard is gated:** there is NO guest dashboard. The dashboard is only
@@ -23,7 +40,7 @@
 - **Dark theme everywhere:** the site is dark-only — no light theme, no theme
   toggle, no `wallora-theme` preference or `data-theme` switching.
 - **Full-site background & glass:** every page mounts the common animated LightTunnel WebGL backdrop (`js/light-tunnel.js` + `.tunnel-bg`, CSS fallback gradient when WebGL is unavailable) and uses the Liquid Glass surface tokens in `css/main.css`. Keep page/body backgrounds transparent so LightTunnel stays visible behind the glass, and keep `<div class="tunnel-bg">` as the first `<body>` child — including in `scripts/build-pages.mjs` before regenerating wallpaper pages.
-- **Skills:** project skills live in the root-level `skills/` folder only. The archived Prism backdrop is in `skills/prism/` (not loaded by live pages), and LightTunnel is in `skills/light-tunnel/` (JS/CSS source, props and `npx shadcn@latest add @react-bits/LightTunnel-JS-CSS`). Keep `js/light-tunnel.js` in sync with `skills/light-tunnel/references/light-tunnel.js`. Skills are managed from the main rule book (`Manav-Design-Rull-Book`) - the source of truth: update the book, then run `node scripts/sync-skills.mjs --apply`; never edit the copies here.
+- **Skills:** project skills live in the root-level `skills/` folder only. The archived Prism backdrop is in `skills/prism/` (not loaded by live pages), and LightTunnel is in `skills/light-tunnel/` (JS/CSS source, props and `npx shadcn@latest add @react-bits/LightTunnel-JS-CSS`). Keep `js/light-tunnel.js` in sync with `skills/light-tunnel/references/light-tunnel.js`. Skills are managed from the main rule book (`MP-Design-Rull-Book`) - the source of truth: update the book, then run `node scripts/sync-skills.mjs --apply`; never edit the copies here.
 - Stack: static HTML/CSS/JS, catalogue in `js/data.js`, images in
   `assets/wallpapers/<category>/<slug>.jpg`. Keep paths relative for the PWA.
 - After CSS/JS changes, bump the cache name in `service-worker.js`.
